@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#006147">
+<meta name="description" content="羽毛球题库速查，按题干、答案、关键词或拼音首字母检索，支持原题对照和 20 分钟计时。">
+<title>羽球速查 · 羽毛球题库</title>
+<link rel="icon" href="data:image/svg+xml,%%ICON%%">
+<style>%%CSS%%</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.2 16.2 5.3 5.3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.12 6.36 7.06 1.03-5.11 4.99 1.22 7.04L12 18.09 5.71 21.42l1.22-7.04-5.11-4.99 7.06-1.03Z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.8 2.4Q12 12.5 12 13.7M12 17h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.2"/><path d="M10 1.8h4M12 2v3M19.1 7.7l1.3-1.5M12 13.9l3-3.8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4.5"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.4 7.4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6 18 18M6 18 18 6" stroke-width="2.4"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4.8 12.4 10 17.6l9.7-11" stroke-width="2.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.5 4a1.75 1.75 0 0 1 3 0L22 19a1.6 1.6 0 0 1-1.5 2h-17A1.6 1.6 0 0 1 2 19Z"/></symbol>
+</defs></svg>
+<header>
+ <div class="wrap top">
+  <div class="brand">%%LOGO%%<strong>羽球速查</strong></div>
+  <div class="tools">
+   <div class="timer" id="timer">
+    <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+    <span id="time" role="timer" aria-label="倒计时">20:00</span>
+    <button id="play" type="button" aria-label="开始 20 分钟倒计时"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>开始计时</span></button>
+    <button id="reset" class="icon-btn" hidden title="重置为 20 分钟" aria-label="重置计时"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg></button>
+   </div>
+   <div class="sep"></div>
+   <button id="help" aria-label="使用说明"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>使用说明</span></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="hero">
+  %%ART%%
+  <h1>羽毛球题库 <span>共 %%COUNT%% 题</span></h1>
+  <div class="search-space">
+   <div class="search" role="search">
+    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="q" placeholder="搜索题干、答案或拼音首字母" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="搜索题干、答案或拼音首字母" enterkeyhint="search" maxlength="600">
+    <kbd id="slash" title="按 / 聚焦搜索框">/</kbd>
+    <button id="clear" aria-label="清空搜索" title="清空搜索 (Esc)" hidden><kbd>Esc</kbd><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+   </div>
+  </div>
+  <div class="quick"><span>快速查找</span><button>发球违例</button><button>高远球</button><button>双打</button><button>场地</button><button>奥运会</button></div>
+ </div>
+ <div class="filter-bar">
+  <nav id="types" aria-label="筛选题型"></nav>
+  <button id="answers" role="switch" aria-checked="true"><span>显示答案</span><i></i></button>
+ </div>
+ <div id="count" role="status"></div>
+ <section id="list" aria-label="题目列表"></section>
+ <footer>题目及答案整理自两份课程资料。选项顺序可能不同，请核对答案文字。<button id="back">回到顶部</button></footer>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="d-head"><h2 id="guide-title">使用说明</h2><button class="icon-btn" aria-label="关闭说明" id="close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="guide-body">
+  <h3>怎样查得更快？</h3>
+  <p>输入题干里的几个字，结果会即时更新。用空格组合关键词，例如 <button data-search="双打 换发球">双打 换发球</button>。也可以搜答案、比分 <button data-search="4:6">4:6</button> 或拼音首字母 <button data-search="gyq">gyq</button>（高远球）。</p>
+  <ul><li><kbd>/</kbd> 定位搜索框并选中当前文字</li><li><kbd>Esc</kbd> 清空搜索，继续输入下一题</li><li><kbd>Enter</kbd> 选中搜索词，直接输入替换</li><li><kbd>↑</kbd> <kbd>↓</kbd> 在搜索结果间移动</li></ul>
+  <h3>怎样核对答案？</h3>
+  <p>点击题干或右侧展开按钮查看原文。标注的字母沿用资料顺序，优先核对答案文字。“全选”沿用资料标注，部分题目没有列全选项。</p>
+  <p>共收录 %%COUNT%% 题，来自《8.羽毛球题库.xlsx》和《8.羽毛球-2.docx》。同题的不同写法均可搜索。表格第 1 行只有“错误”，缺少题干，未单独收录。第 88 行的答案由同题记录补充。</p>
+  <h3>计时与收藏</h3>
+  <p>计时 20 分钟，可暂停或重置。时间到后仍可查题。点星号收藏，关闭“显示答案”可逐题自测。收藏和计时保存在当前浏览器。</p>
+ </div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+const bank=%%BANK%%;
+const syllables=%%PINYIN%%;
+%%JS%%
+</script>
+</body>
+</html>
