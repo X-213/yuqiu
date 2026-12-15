@@ -21,17 +21,13 @@ config={
 'wrestling':['中国式摔跤',3,'战术 得分 场地 跤衣','#e8ecff','摔跤'],
 'aerobics':['健美操',3,'竞技健美操 裁判 步伐 难度','#ffe3e7','健身操']}
 labels=['','基本运动技能与体质健康','排球-3','排球','乒乓球-2','跆拳道','网球两版对照','网球','武术','武术题库-2','中国式摔跤','健美操','游泳','篮球初稿','橄榄球','足球','体育基础理论','体育基础理论考试答案-3','体育基础理论考试答案-4','体育基础理论考试题库','体育基础理论考试题库-2','体育基础理论考试题库']
-db=data('result.json')
-py=data('py.json')
+db=data('result.json');py=data('py.json')
 db['badminton']=[]
 for v in data('../../src/bank.json'):
- rows=[e[1]+('　'+e[2] if e[2] else '') for e in v.get('x',[])]
- if v.get('w'):rows.append(v['w'][1])
- item=dict(k=v['kind'],id=v['id'],q=v['q'],a=v['a'],g=3,x='\n'.join(rows))
- for a,b in [('note','t'),('letter','b'),('tags','z')]:
+ item=dict(k=v['kind'],id=v['id'],q=v['q'],a=v['a'],g=3,r=v['x'])
+ for a,b in [('note','t'),('letter','b'),('tags','z'),('w','w')]:
   if v.get(a):item[b]=v[a]
  db['badminton'].append(item)
-
 assert set(db)==set(config)
 for s,v in db.items():
  assert len(set(e['id'] for e in v))==len(v)

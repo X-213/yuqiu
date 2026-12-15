@@ -14,7 +14,8 @@
 <main id="home" class="wrap">
 <section class="hero"><div><h1>体育题库速查</h1><p><b>%%subjects%%</b> 门科目 <i></i> <b>%%total%%</b> 道题</p></div>%%hero%%</section>
 <div class="subnav"><h2>选择科目</h2><nav id="categories" aria-label="科目分类"></nav>
-<label class="subsearch"><span data-icon="search"></span><input type="search" placeholder="搜索科目" aria-label="搜索科目" autocomplete="off" id="filter"><kbd>/</kbd></label></div>
+<form class="subsearch" id="homeSearch" role="search"><label for="filter" data-icon="search"></label><input type="search" placeholder="搜索科目或题目关键词" aria-label="搜索科目或题目关键词" autocomplete="off" enterkeyhint="search" maxlength="600" id="filter"><button class="submit" type="submit">查询</button></form></div>
+<div id="summary" role="status"></div>
 <div id="grid"></div>
 <p class="foot">查询历史与收藏仅保存在当前浏览器</p>
 </main>
@@ -22,8 +23,8 @@
 <div class="return"><a href="#home" class="backhome"><span data-icon="left"></span>全部科目</a><span>/</span><span id="crumb"></span></div>
 <section id="heading"></section>
 <section id="sticky">
-<div class="query"><span data-icon="search"></span><input id="q" type="text" placeholder="搜题干、答案、选项或拼音首字母" aria-label="搜索题干、答案或拼音首字母" autocomplete="off" spellcheck="false" maxlength="600" enterkeyhint="search">
-<kbd id="slash">/</kbd><button id="clear" title="清空搜索 (Esc)" hidden aria-label="清空搜索" data-icon="x"></button></div>
+<form id="questionSearch" class="query" role="search"><label for="q" data-icon="search"></label><input id="q" type="text" placeholder="搜索题干、答案或拼音" aria-label="搜索题干、答案或拼音首字母" autocomplete="off" spellcheck="false" maxlength="600" enterkeyhint="search">
+<kbd id="slash">/</kbd><button id="clear" type="button" title="清空搜索 (Esc)" hidden aria-label="清空搜索" data-icon="x"></button><button class="submit" type="submit">查询</button></form>
 <div id="bar2"><nav id="tabs" aria-label="筛选题型"></nav><button id="switch" role="switch" aria-checked="true"><i></i>显示答案</button></div></section>
 <div id="quick"></div><div id="status" role="status"></div>
 <div id="list"></div>
