@@ -1,580 +1,331 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#006147">
-<meta name="description" content="羽毛球题库速查，按题干、答案、关键词或拼音首字母检索，支持原题对照和 20 分钟计时。">
-<title>羽球速查 · 羽毛球题库</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23006b4f%22%2F%3E%3Cg%20transform%3D%22translate%2814.5%2024%29%20rotate%2847%29%22%3E%3Cpath%20d%3D%22M-5%200L-11-17Q-11-20-8-21L-2-1ZM-1.2%200L-5-22Q0-24%205-22L1.2%200ZM2%200L8-21Q11-20%2011-17L5%200Z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M-5%202Q-6%2010%200%2010Q6%2010%205%202Z%22%20fill%3D%22%23d7fe63%22%2F%3E%3C%2Fg%3E%3Cpath%20stroke%3D%22%23c6f65b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20d%3D%22m6.5%2020%207-7M23%2030l6-6%22%2F%3E%3C%2Fsvg%3E">
-<style>*{box-sizing:border-box}
-:root{--green:#007557;--deep:#00543e;--ink:#162722;--sub:#61716d;--bg:#f3f6f5;--line:#dfe7e4;--head:68px;--wide:1020px;--gutter:32px;color:var(--ink);font:100%/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:var(--bg);scrollbar-gutter:stable}
-body,h1,h2,h3,p{margin:0}
-button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
-button{cursor:pointer;display:inline-flex;flex:none;justify-content:center;align-items:center;gap:6px;touch-action:manipulation;transition:background-color .12s,border-color .12s,color .12s}
-button:focus-visible{outline:3px solid #2d9e82;outline-offset:3px}
-button::-moz-focus-inner{border:0}
-[hidden]{display:none!important}
-.i{display:block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;width:20px;height:20px}
-.wrap{width:min(var(--wide),100% - 2 * var(--gutter));margin:auto}
-header{background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-.top,.brand,.tools,.timer,.quick,.filter-bar,nav,.ans,.d-head,.row-tools,.qhead,footer{display:flex;align-items:center}
-.top{height:var(--head);justify-content:space-between}
-.brand{gap:9px;font-size:1.35rem;letter-spacing:.02em;color:#063d32}
-.brand strong{font-weight:800}
-.brand svg{width:38px;height:38px}
-.tools{gap:23px;font-size:.9rem}
-.timer{gap:9px;font-family:"Segoe UI",sans-serif;color:#233b34}
-.timer>.i{color:#45605a;width:21px;height:21px}
-#time{font-size:1.2rem;font-weight:650;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:.02em}
-#play{font:600 .875rem/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif;background:#e4f5ed;color:#00694b;border-radius:8px;height:34px;padding:0 13px 0 10px;margin-left:5px}
-#play .i{width:15px;height:15px}
-.timer.late,.timer.late>.i{color:#bb422b}
-.timer.active #play{background:var(--green);color:white}
-.sep{background:#dbe3e0;width:1px;height:23px}
-#help{color:#4b605a;height:40px}
-#help .i{width:19px}
-.hero{position:relative;isolation:isolate;margin-top:26px;border-radius:20px;padding:28px 36px 26px;color:white;background:linear-gradient(108deg,#004e3d,#00654a 55%,#098255);box-shadow:0 6px 18px #103c2b06}
-.court{position:absolute;right:0;top:0;height:100%;max-width:44%;border-radius:0 20px 20px 0;z-index:-1}
-h1{display:flex;align-items:center;gap:16px;font-size:2rem;line-height:1.36;letter-spacing:.03em;font-weight:750}
-h1 span{font-size:.875rem;letter-spacing:.02em;font-weight:500;color:#e0f8ee;border:1px solid #ffffff40;background:#ffffff10;border-radius:24px;padding:4px 12px}
-.search-space{width:66%;height:58px;margin:19px 0 17px}
-.search{height:100%;display:flex;align-items:center;background:white;border-radius:12px;color:#647671;box-shadow:0 4px 14px #002e2520;gap:14px;padding:0 17px 0 20px}
-.search>.i{width:24px;height:24px;color:#1d5445;stroke-width:2}
-.search:focus-within{box-shadow:0 0 0 3px #ade8bf86,0 4px 14px #002e2520}
-.search input{font-size:1.08rem;flex:1;min-width:0;outline:none;height:100%;color:var(--ink);caret-color:var(--green)}
-input::placeholder{color:#7b8886}
-kbd{display:inline-block;min-width:25px;height:25px;text-align:center;border:1px solid #dbe3e0;border-bottom-width:2px;border-radius:5px;background:#f6f8f7;font:500 14px/22px "Segoe UI",sans-serif;padding:0 6px;color:#65756f}
-#clear{gap:12px;min-width:38px;height:100%}
-#clear>.i{background:#e9efed;border-radius:50%;padding:2px;width:24px;height:24px}
-.pinned .search{position:fixed;top:calc(var(--head) + 10px);left:50%;width:min(var(--wide),100% - 2 * var(--gutter));transform:translateX(-50%);height:52px;border:1px solid #c3d5ce;box-shadow:0 4px 16px #19372d15,0 0 0 10px var(--bg);z-index:4}
-.pinned .search:focus-within{border-color:var(--green)}
-.pinned .hero{isolation:auto;z-index:3}
-.pinned .court{z-index:0}
-.quick{font-size:.875rem;gap:10px;position:relative}
-.quick span{color:#c8e8dd;margin-right:3px}
-.quick button{border-radius:24px;background:#ffffff19;color:#fff;padding:4px 13px;font-weight:450}
-.filter-bar{justify-content:space-between;gap:12px;margin:24px 0 18px}
-nav{gap:6px}
-nav button{font-size:.94rem;gap:6px;font-weight:550;border-radius:9px;height:39px;padding:0 15px;color:#4f625c;white-space:nowrap}
-nav button small{font:500 .84rem/1 "Segoe UI",sans-serif;opacity:.88;font-variant-numeric:tabular-nums}
-nav button[aria-pressed=true]{background:#006c50;color:white;box-shadow:0 2px 3px #1447310a}
-nav button .i{width:17px;height:17px}
-.suffix{margin-left:-6px}
-#answers{color:#52645e;font-weight:500;gap:10px;font-size:.9rem;min-height:36px}
-#answers i{display:block;width:38px;height:22px;border-radius:20px;background:#a6b2ad;padding:3px;transition:background .1s}
-#answers i:after{content:'';display:block;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 2px 4px #1426191a;transition:transform .12s}
-#answers[aria-checked=true] i{background:#008661}
-#answers[aria-checked=true] i:after{transform:translateX(16px)}
-#count{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#546962;margin:0 0 14px;font-size:.9rem}
-#count:empty{display:none}
-#count>button,.guide-body button,footer button{font-weight:600;color:var(--green)}
-#list{display:grid;gap:12px}
-.card{position:relative;scroll-margin-top:calc(var(--head) + 92px);padding:21px 22px 19px 24px;border-radius:14px;background:white;border:1px solid var(--line);box-shadow:0 2px 5px #21362d03}
-.card.chosen{border-color:#26936b;box-shadow:0 0 0 2px #26936b30}
-.qhead{gap:16px;align-items:flex-start;padding-right:100px;cursor:pointer}
-.tag{font-weight:600;font-size:.82rem;border-radius:6px;line-height:1.5;padding:3px 9px;flex:none;text-align:center;width:62px;white-space:nowrap;color:#1364b2;background:#eaf3ff}
-.multi{color:#7850ba;background:#f2edff}
-.judge{color:#a55c15;background:#fff4dc}
-.question{font-size:1.075rem;line-height:1.6;font-weight:600;overflow-wrap:anywhere;text-align:left}
-.row-tools{position:absolute;right:16px;top:15px;gap:6px}
-.icon-btn{width:36px;height:36px;color:#81928d;border-radius:8px}
-.star .i{height:21px;width:21px}
-.star[aria-pressed=true] .i{fill:#ffce44;color:#d99807}
-.more[aria-expanded=true] .i{transform:rotate(180deg)}
-.ans{margin:9px 78px 0;gap:9px;align-items:flex-start;color:#007653;line-height:1.62;font-weight:600;font-size:1rem;flex-wrap:wrap}
-.ans.bad{color:#c4393b}
-.ans .answer-text{max-width:100%;overflow-wrap:anywhere}
-.ans>.i{height:18px;width:18px;margin-top:4px;border-radius:50%;background:#00855d;color:#fff;padding:2px}
-.ans.bad>.i{background:#db5356}
-.ans span.label{color:#62736e;font-size:.89rem;font-weight:450;line-height:1.8}
-.ans small{display:inline-flex;margin-top:1px;border-radius:5px;color:#477261;background:#eef6f2;padding:2px 7px;font-size:.81rem;line-height:1.55;font-weight:500}
-.reveal{font-size:.89rem;background:#e9f5f0;color:#006a4d;border-radius:7px;padding:4px 11px}
-.excerpt,.warning,.sources{margin:10px 0 0 78px;overflow-wrap:anywhere}
-.excerpt{font-size:.88rem;color:var(--sub)}
-.warning{display:flex;align-items:flex-start;gap:6px;color:#925012;font-size:.9rem}
-.warning .i{width:17px;height:17px;margin-top:2px}
-.sources{color:#43574f;line-height:1.7;padding:15px 0 2px;margin-top:16px;border-top:1px solid var(--line);cursor:auto}
-.sources p{margin-top:6px}
-.sources p:first-child{margin-top:0}
-.sources strong{color:#597369;font-size:.86rem;margin-right:12px}
-.sources aside{font-size:.91rem;margin-bottom:12px;background:#f3f7f5;padding:9px 14px;border-radius:8px}
-mark{border-radius:3px;color:inherit;background:#ffed98;padding:0 .04em}
-.blank{border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center;padding:45px 12px}
-.blank>.i{width:32px;height:32px;color:#619d8a;margin:0 auto 12px}
-.blank p{color:var(--sub);margin:6px 0 17px}
-.blank button{background:var(--green);color:#fff;padding:9px 18px;border-radius:8px;font-size:.93rem}
-footer{font-size:.875rem;color:#667972;justify-content:space-between;margin:25px 0 50px;gap:10px}
-dialog{color:var(--ink);border:none;border-radius:18px;padding:0;width:min(520px,92vw);max-height:88dvh;box-shadow:0 20px 80px #09201840}
-dialog::backdrop{background:#04221d66}
-body:has(dialog[open]){overflow:hidden}
-.d-head{position:sticky;top:0;background:white;z-index:1;justify-content:space-between;padding:17px 20px 13px 26px;border-bottom:1px solid var(--line)}
-h2{font-size:1.24rem}
-.guide-body{padding:0 26px 26px;line-height:1.7;color:#43564f}
-h3{font-size:1.05rem;color:var(--ink);margin:18px 0 6px}
-.guide-body p+p{margin-top:9px}
-.guide-body ul{list-style:none;padding:12px 15px;background:#f4f8f6;border-radius:10px;margin:10px 0 16px;font-size:.925rem}
-.guide-body li+li{margin-top:7px}
-#toast{position:fixed;z-index:10;bottom:32px;left:50%;transform:translateX(-50%);border-radius:10px;background:#12392f;color:white;padding:11px 18px;box-shadow:0 4px 20px #001e1326;max-width:94vw;text-align:center;pointer-events:none}
-@media(hover:hover){
- .quick button:hover{background:#ffffff36}
- .icon-btn:hover,nav button[aria-pressed=false]:hover{background:#e3efea;color:var(--deep)}
- #play:hover{background:#c9ecde}
- .timer.active #play:hover{background:var(--deep)}
- #help:hover,#clear:hover,.qhead:hover .question{color:#006d50}
- .star:hover{color:#ca9109;background:#fff8e3}
- .card:hover{border-color:#c7d8d1}
-}
-@media(max-width:900px){
- :root{--gutter:22px}
- .hero{padding-inline:28px}
- .search-space{width:68%}
- nav{gap:2px}
- nav button{padding-inline:11px}
- .quick{gap:7px}
- .quick button{padding-inline:10px}
- .court{max-width:40%;mask-image:linear-gradient(transparent 10%,#000 25%,#000 75%,transparent 90%)}
- .ans{margin-right:0}
-}
-@media(max-width:740px){
- :root{--gutter:15px;--head:58px}
- .tools{gap:12px}
- #help span,nav button small,.sep{display:none}
- .hero{margin-top:16px;border-radius:15px;overflow:clip;padding:21px 20px 18px}
- .pinned .hero{overflow:visible}
- .court{width:202px;height:auto;right:0;top:-11px;max-width:none;border-radius:0;mask-image:linear-gradient(#000 69%,transparent 88%)}
- .pinned .court{display:none}
- h1{font-size:1.6rem;gap:11px}
- h1 span{font-size:.8rem;padding:3px 8px}
- .search-space{width:100%;height:50px;margin:17px 0 13px}
- .search{border-radius:10px;padding:0 13px;gap:9px}
- .search input{font-size:1rem}
- .search>.i{width:21px;height:21px}
- .quick{gap:8px;font-size:.84rem}
- .quick span{display:none}
- .filter-bar{margin:14px 0 12px;gap:4px}
- nav button{font-size:.875rem;padding:0 9px;height:36px}
- #answers{font-size:.85rem;gap:7px}
- .card{padding:17px 17px 15px}
- .qhead{gap:10px;padding-right:71px}
- .question{font-size:1.03rem}
- .row-tools{right:7px;top:11px;gap:0}
- .ans,.excerpt,.warning,.sources{margin-left:72px}
- #list{gap:10px}
-}
-@media(max-width:560px){
- :root{--gutter:12px}
- .brand{font-size:1.1rem;gap:6px}
- .brand svg{width:30px;height:30px}
- .timer,.tools{gap:6px}
- #time{font-size:1.06rem}
- .timer>.i{width:18px;height:18px}
- #play{font-size:.8rem;height:31px;padding:0 8px;gap:4px;margin-left:1px}
- #reset{width:28px}
- #help{width:30px}
- .hero{margin-top:12px;padding:18px 14px 15px}
- .court{width:152px;right:0;top:-3px;mask-image:linear-gradient(#000 80%,transparent 95%)}
- h1{font-size:1.4rem}
- .search-space{margin:15px 0 13px;height:48px}
- .search{padding-right:11px}
- .pinned .search{height:46px}
- .search kbd{display:none}
- .quick{gap:6px;justify-content:flex-start;font-size:.82rem}
- .quick button{padding:4px 9px}
- .filter-bar{gap:0;margin:12px 0 10px}
- nav button{padding:0 8px;line-height:1;height:34px;gap:3px}
- nav button .i{width:15px}
- .suffix{display:none}
- #answers span{font-size:0}
- #answers span:after{content:'答案';font-size:.84rem}
- #answers i{height:19px;width:32px}
- #answers i:after{height:13px;width:13px}
- #answers[aria-checked=true] i:after{transform:translateX(13px)}
- .qhead{display:block;padding-right:0}
- .tag{display:inline-block;padding:2px 8px;font-size:.8rem;width:auto}
- .question{margin-top:10px;font-size:1rem}
- .card{padding:14px 15px}
- .row-tools{top:7px;right:6px}
- .ans,.excerpt,.warning,.sources{margin-left:0}
- .ans{gap:7px;margin-top:7px}
- .ans span.label{font-size:.85rem}
- .sources strong{display:block;margin:0}
- footer{display:block;text-align:center}
- footer button{margin-top:10px;display:block;width:100%}
- #toast{width:max-content}
- .guide-body{padding-inline:17px}
-}
-@media(max-width:390px){
- .quick{gap:5px;justify-content:space-between}
- .quick button{padding:4px 8px}
- nav button{padding-inline:6px}
- #play span{display:none}
- #play{width:32px}
-}
-@media(max-width:355px){
- :root{--gutter:9px}
- .quick{gap:3px}
- .quick button{padding-inline:6px}
- nav button{padding-inline:5px}
- nav button .i{display:none}
- .court{width:131px;top:1px;right:0}
- .search{padding-left:10px;gap:6px}
- .search input::placeholder{font-size:.88rem}
- .timer>.i{display:none}
-}
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#152958"><meta name="description" content="体育题库速查，按科目独立检索题干、答案、选项和拼音。历史和收藏只保存在当前浏览器。">
+<title>体育题库速查</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath fill='%23ff6536' d='M2 37L20 6H30L12 37ZM18 37L32 13L37 22L28 37ZM33 37L40 26L46 37Z'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#132751;--blue:#2452cc;--light:#eaf0ff;--bg:#f5f7fb;--muted:#65738a;--line:#dfe5ef;--nav:68px}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a,button,input{font:inherit;color:inherit}button,input{border:none;background:none;min-width:0;padding:0}button,a{cursor:pointer;touch-action:manipulation}a{text-decoration:none}button,button span,a,label{display:inline-flex;align-items:center;justify-content:center;gap:7px}button{white-space:nowrap}button:hover,.return a:hover{color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid #f89545;outline-offset:3px}input{outline:none}h1,h2,h3,p{margin:0}svg{flex:none;display:block}.icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1136px,92%);margin:auto}header{background:#fff;position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line)}.bar{height:var(--nav);display:flex;align-items:center;gap:25px}.brand{font-size:21px;letter-spacing:-.65px;font-weight:850;white-space:nowrap}.mark{width:37px;height:37px}.spacer{flex:1}.quiet{font-size:14px;font-weight:550;height:40px}.quiet .icon{width:19px}.hero{position:relative;isolation:isolate;background:#132b5c;overflow:hidden;margin:26px 0 28px;height:174px;border-radius:21px;color:white;display:flex;align-items:center;padding:0 4%}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#142b5f 22%,#1c459d 85%);z-index:-2}.heroArt{position:absolute;right:0;top:0;height:100%;width:auto;z-index:-1}.hero h1{font-size:clamp(34px,3.5vw,46px);letter-spacing:1px;line-height:1.2;font-weight:850}.hero p{display:flex;align-items:baseline;gap:8px;color:#dce7ff;margin-top:15px;font-size:16px}.hero p b{color:#fff;line-height:1.1;font-size:22px;letter-spacing:.25px;font-variant-numeric:tabular-nums}.hero i{align-self:center;display:inline-block;width:4px;height:4px;border-radius:20px;background:#ff8a48;margin:0 6px}
+.subnav{display:flex;align-items:center;gap:25px;margin:0 0 16px}.subnav h2{font-size:21px;font-weight:750}.subsearch{margin-left:auto;justify-content:flex-start;border:1px solid #d9e1ec;width:220px;background:white;padding:8px 11px;color:#73839b;border-radius:11px}.subsearch .icon{width:18px}.subsearch input,.query input{flex:1;color:var(--ink);width:0}.subsearch input{font-size:14px}.subsearch:focus-within,.query:focus-within{border-color:#4168e0;box-shadow:0 0 0 3px #295cf119}kbd{font:13px "Segoe UI",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;color:#79869d;border:1px solid var(--line);background:#f7f9fc;border-radius:5px}
+#categories,#tabs{display:flex;align-items:center;gap:5px}#categories button,#tabs button{font-size:14px;font-weight:550;border-radius:9px;height:34px;padding:0 16px;color:#56647e}#categories [aria-pressed=true],#tabs [aria-pressed=true]{background:var(--ink);color:white}#categories button:hover:not([aria-pressed=true]),#tabs button:hover:not([aria-pressed=true]){background:#e6ebf5}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.tile{display:flex;align-items:center;justify-content:flex-start;gap:13px;position:relative;background:white;box-shadow:0 2px 3px #12243f04;border:1px solid var(--line);border-radius:17px;padding:17px 17px;min-height:111px;transition:transform .18s,border .2s,box-shadow .2s}.tile.wide{grid-column:span 2}.tile:hover{transform:translateY(-3px);box-shadow:0 7px 18px #17336810;border-color:#a4b6e2}.tile .sport,.emblem .sport{width:100%;height:100%;position:relative}.tile .badge,.emblem{width:76px;height:76px;flex:none;border-radius:50%;position:relative;display:block}.badge:before,.emblem:before{content:"";position:absolute;inset:6px;background:var(--color);border-radius:50%}.tile strong{font-size:19px;font-weight:720;line-height:1.4;display:block}.tile small{display:block;color:var(--muted);font-size:14px;margin-top:5px;font-variant-numeric:tabular-nums}.tile>.icon{margin-left:auto;width:17px;color:#94a3b8}.tile:hover>.icon{color:var(--blue)}.foot{text-align:center;color:#6a7890;font-size:13px;padding:23px 0 27px}
+.inner{width:min(960px,92%);margin:auto;padding-bottom:55px}.return{display:flex;gap:11px;align-items:center;margin:19px 0 8px;font-size:14px;color:var(--muted)}.return a{color:var(--blue);font-weight:600;gap:2px}.return .icon{width:16px}#heading{display:flex;align-items:center;gap:12px;margin-bottom:4px}#heading h1{font-size:30px;letter-spacing:-.6px;line-height:1.3}#heading .emblem{width:64px;height:64px}#heading small{font-size:15px;color:var(--muted);align-self:center;white-space:nowrap}#clock{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;border-right:1px solid var(--line);padding-right:20px}.late{color:#c1392b}#time{font:700 19px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}#play{font-size:13px;color:var(--blue);background:var(--light);padding:6px 10px;border-radius:8px;gap:4px}#play .icon{width:14px;height:16px;fill:currentColor}#reset{width:25px;height:30px}
+#sticky{position:sticky;top:var(--nav);z-index:6;background:var(--bg);padding:12px 0 10px;box-shadow:0 1px 0 var(--bg)}.query{display:flex;align-items:center;gap:13px;padding:0 18px;height:60px;background:white;border:1.5px solid #95a9cc;border-radius:14px;box-shadow:0 3px 9px #24417606}.query>.icon{color:var(--blue);width:25px;height:25px}.query input{height:100%;font-size:18px}.query input::placeholder,.subsearch input::placeholder{color:#78869d}.query button{height:32px;width:32px;color:var(--muted);background:var(--bg);border-radius:9px}#bar2{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:14px}#tabs{flex-wrap:wrap}#tabs button{padding:0 12px;gap:6px}#tabs small{font-size:12px;opacity:.83}#tabs .icon{width:16px}#switch{gap:6px;font-size:14px;font-weight:500;color:#506079}#switch i{width:32px;height:19px;border-radius:22px;background:#a0adbe;padding:3px}#switch i:before{display:block;content:"";background:white;border-radius:20px;width:13px;height:13px}#switch[aria-checked=true] i{background:var(--blue)}#switch[aria-checked=true] i:before{margin-left:auto}
+#quick,#status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}#quick{padding:4px 0 12px}#quick button{padding:4px 11px;border-radius:30px;background:#e7ecf6;color:#38517c;max-width:220px;display:block;text-overflow:ellipsis;overflow:hidden}#quick button:hover{background:#dde6ff;color:var(--blue)}#status:not(:empty){padding:1px 0 12px 4px}#status button{color:var(--blue)}
+#list{display:grid;gap:12px}article{position:relative;padding:18px 76px 17px 20px;background:white;border:1px solid var(--line);border-radius:15px;scroll-margin:230px 0 22px;box-shadow:0 1px 2px #12245103}article.chosen{outline:2px solid #6583db}.ques{display:flex;align-items:baseline;gap:13px;cursor:pointer}article h2{font-size:17px;line-height:1.62;font-weight:610;color:#152543}.tag{font-size:12px;line-height:24px;text-align:center;font-weight:600;border-radius:6px;color:#284faa;background:#e9f0ff;min-width:54px}.tag.判断{background:#e0f5ee;color:#136c57}.tag.多选{background:#f0eaff;color:#6944ad}.tag.填空,.tag.问答{background:#fff0dc;color:#90480b}.tools{position:absolute;right:10px;top:12px;display:flex}.tools button,.modalHead button,.drop{width:33px;height:36px;color:#7888a1;border-radius:8px}.tools button:hover,.modalHead button:hover,.drop:hover{background:var(--bg);color:var(--blue)}.tools [aria-pressed=true] svg{fill:#ffbf42;color:#ed922c}.tools [aria-expanded=true] svg{transform:rotate(180deg)}
+.ans,.origin,.note,.peek{margin-left:67px;margin-top:9px}.ans{display:flex;align-items:baseline;gap:8px;color:#006e58;font-size:16px;line-height:1.6}.ans.bad{color:#ba3329}.ans>b{font-weight:650;white-space:pre-wrap}.ans .label,.peek{font-size:13px;color:var(--muted)}.ans .label{white-space:nowrap}.ans .letter{min-width:25px;text-align:center;padding:1px 7px;line-height:22px;font-size:14px;border-radius:6px;color:#1749b0;background:#eaf1ff;font-weight:700}.ans button{color:var(--blue);background:var(--light);padding:4px 12px;border-radius:7px;font-size:14px}.ans.missing,.note{color:#985108;font-size:14px}.note{border-left:3px solid #efa451;padding-left:9px}.origin{padding:12px 15px;border-radius:10px;background:var(--bg);font-size:14px;line-height:1.7;white-space:pre-line}.origin p{margin:3px 0}.origin small{font-size:12px;color:var(--muted)}.correct{color:#007059;font-weight:650}mark{color:inherit;padding:0;background:#ffe49a;border-radius:3px}
+.empty{grid-column:1/-1;padding:54px 12px;text-align:center;border:1px dashed #c5d0e1;background:#fff;border-radius:15px}.empty h3{font-size:17px;margin:0 0 5px}.empty p{color:var(--muted);font-size:14px}.empty button,#more{margin:16px auto 0;background:var(--light);font-weight:600;color:var(--blue);padding:9px 18px;border-radius:10px}#tail{text-align:center}.top{z-index:5;position:fixed;bottom:23px;right:20px;width:40px;height:40px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #172b5314}
+dialog{width:min(510px,94vw);max-height:80vh;padding:0;border:none;color:var(--ink);border-radius:19px;box-shadow:0 20px 80px #081d5133}dialog::backdrop{background:#10245260;backdrop-filter:blur(3px)}.modalHead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 10px;background:white;position:sticky;top:0;z-index:2}.modalHead h2{font-size:20px}#modal{padding:0 22px 20px}#modal p{color:#53637c;line-height:1.75;margin:8px 0}#modal h3{font-size:16px;margin-top:14px}.helptext{font-size:14px}.actions,.record{display:flex;align-items:center;justify-content:space-between;gap:9px}.actions{font-size:13px;color:#697892;padding:3px 0 12px}.actions button{padding:5px 0;color:#b83e2c}.record{border-top:1px solid var(--line)}.again{flex:1;justify-content:flex-start;min-width:0;font-size:15px;gap:10px;min-height:51px;text-align:left}.again>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.again small{margin-left:auto;color:var(--muted);max-width:108px;text-overflow:ellipsis;overflow:hidden}.again svg{width:17px;color:#7791b6}#toast{position:fixed;z-index:9;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 18px;max-width:90vw;width:max-content;border-radius:10px;font-size:14px}
+@media(max-width:1050px){.tile{padding:14px 11px;gap:9px;min-height:100px}.tile .badge{width:62px;height:62px}.tile strong{font-size:17px}.heroArt{right:-30px}.tile>.icon{width:15px}.bar{gap:15px}.hero{height:156px}}
+@media(max-width:835px){#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.tile.wide{grid-column:auto}.tile{min-height:93px}.tile:first-child.wide{grid-column:span 1}.tile:nth-child(2).wide{grid-column:span 2}.tile>.icon{display:none}.heroArt{height:135px;right:-45px;top:auto;bottom:0}.subnav{gap:15px}.subsearch{width:180px}#categories button{padding:0 10px}.quiet#help span:last-child{display:none}#tabs button{padding:0 8px}.tile small{margin-top:2px}}
+@media(max-width:670px){:root{--nav:56px}.bar{gap:13px}.brand{font-size:17px;gap:4px}.brand .mark{width:29px}.quiet{font-size:13px;gap:5px}.hero{height:130px;padding:0 18px;margin:16px 0 20px;border-radius:16px}.hero h1{font-size:29px}.hero p{font-size:13px;gap:5px;margin-top:12px}.hero p b{font-size:17px}.heroArt{height:110px;right:-50px;top:12px}.subnav{margin-bottom:12px;gap:11px;flex-wrap:wrap}.subnav h2{font-size:18px}.subsearch{padding:6px 10px;width:155px}#categories{width:100%;order:3;gap:4px}#categories button{padding:0 13px;height:32px;font-size:13px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.tile.wide,.tile:nth-child(2).wide{grid-column:auto;min-height:87px;padding:11px 8px;gap:6px;border-radius:13px}.tile .badge{width:54px;height:57px}.tile strong{font-size:16px}.tile small{font-size:12px}.tile.wide:nth-child(-n+2) strong{font-size:15px}.subsearch kbd,.query kbd{display:none}
+body.inside .quiet span:last-child,body.inside #play span{display:none}body.inside .bar{gap:13px}#play{padding:5px 8px}#clock{padding-right:10px;gap:4px}#time{font-size:16px}#reset{width:21px}.return{margin:13px 0 6px;font-size:13px}#heading{gap:8px;margin:0}#heading .emblem{width:46px;height:46px}#heading h1{font-size:22px}#heading small{font-size:13px}.query{height:51px;padding:0 12px;gap:9px}.query input{font-size:16px}.query>.icon{width:21px}#bar2{margin-top:10px;gap:6px;flex-wrap:wrap}#tabs{gap:3px}#tabs button{font-size:13px;gap:4px;padding:0 8px;height:31px}#tabs .icon{display:none}#tabs small{font-size:11px}#switch{font-size:12px;margin-left:auto}#switch i{width:26px;height:16px}#switch i:before{height:10px;width:10px}#quick{gap:6px;font-size:12px}#quick button{padding:4px 9px;max-width:130px}
+article{padding:14px 13px;scroll-margin-top:240px}.ques{display:block}.tag{display:inline-block;line-height:21px;min-width:46px;font-size:11px;vertical-align:1px;margin-right:8px}article h2{display:inline;font-size:16px}.tools{top:5px;right:5px}.tools button{height:33px;width:30px}.ques:before{content:"";float:right;width:54px;height:24px}.ans,.origin,.peek,.note{margin-left:0}.ans{font-size:15px}.modalHead{padding:13px 15px 6px}#modal{padding:0 15px 15px}.again{gap:6px}.again small{max-width:6em}}
+@media(max-width:470px){.heroArt{height:90px;right:-44px;top:auto}.hero{height:118px}.hero h1{font-size:26px}.hero p{font-size:12px}.hero p b{font-size:16px}.hero i{margin:0 3px}.hero{padding:0 14px}.tile .badge{width:48px;height:52px}.tile .badge:before{inset:5px 2px}.tile strong,.tile.wide:nth-child(-n+2) strong{font-size:14px}.tile small{margin-top:3px}.tile{min-height:81px}#tabs button{padding:0 7px}#tabs small{display:none}#tabs [aria-pressed=true] small{display:inline}#tabs{gap:1px}#tabs.long small{display:none}#heading h1{font-size:20px}}
+@media(max-width:382px){.tile .badge{width:38px;height:42px}.tile .badge:before{inset:4px 1px}.heroArt{right:-39px;height:75px}.hero h1{font-size:23px}.hero{height:103px}.tile strong,.tile.wide:nth-child(-n+2) strong{font-size:13px}#categories button{padding:0 10px}#tabs button{padding:0 6px}#tabs [aria-pressed=true] small{display:none}.inside .brand{font-size:0}.bar{gap:10px}.tile{padding-left:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
+
+@media(max-width:470px){.heroArt{right:-20px;height:83px}}@media(max-width:382px){.heroArt{height:68px;right:-19px}}
+</style></head>
 <body>
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.2 16.2 5.3 5.3"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.12 6.36 7.06 1.03-5.11 4.99 1.22 7.04L12 18.09 5.71 21.42l1.22-7.04-5.11-4.99 7.06-1.03Z"/></symbol>
-<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.8 2.4Q12 12.5 12 13.7M12 17h.01"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.2"/><path d="M10 1.8h4M12 2v3M19.1 7.7l1.3-1.5M12 13.9l3-3.8"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" stroke="none" fill="currentColor"/></symbol>
-<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4.5"/></symbol>
-<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.4 7.4"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6 18 18M6 18 18 6" stroke-width="2.4"/></symbol>
-<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4.8 12.4 10 17.6l9.7-11" stroke-width="2.5"/></symbol>
-<symbol id="i-more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol id="i-flag" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.5 4a1.75 1.75 0 0 1 3 0L22 19a1.6 1.6 0 0 1-1.5 2h-17A1.6 1.6 0 0 1 2 19Z"/></symbol>
-</defs></svg>
-<header>
- <div class="wrap top">
-  <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#006b4f"/><g transform="translate(14.5 24) rotate(47)"><path d="M-5 0L-11-17Q-11-20-8-21L-2-1ZM-1.2 0L-5-22Q0-24 5-22L1.2 0ZM2 0L8-21Q11-20 11-17L5 0Z" fill="white"/><path d="M-5 2Q-6 10 0 10Q6 10 5 2Z" fill="#d7fe63"/></g><path stroke="#c6f65b" stroke-width="1.8" stroke-linecap="round" d="m6.5 20 7-7M23 30l6-6"/></svg><strong>羽球速查</strong></div>
-  <div class="tools">
-   <div class="timer" id="timer">
-    <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
-    <span id="time" role="timer" aria-label="倒计时">20:00</span>
-    <button id="play" type="button" aria-label="开始 20 分钟倒计时"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>开始计时</span></button>
-    <button id="reset" class="icon-btn" hidden title="重置为 20 分钟" aria-label="重置计时"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg></button>
-   </div>
-   <div class="sep"></div>
-   <button id="help" aria-label="使用说明"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>使用说明</span></button>
-  </div>
- </div>
-</header>
-<main class="wrap">
- <div class="hero">
-  <svg viewBox="0 0 420 216" class="court" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="courtpaint" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#047456" stop-opacity="0"/><stop offset="1" stop-color="#4cba70" stop-opacity=".8"/></linearGradient>
- <linearGradient id="air"><stop stop-color="#eaff82" stop-opacity="0"/><stop offset="1" stop-color="#eaff82"/></linearGradient>
- <linearGradient id="plume"><stop stop-color="#accacb"/><stop offset=".39" stop-color="#eef7f5"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#d0e2e2"/></linearGradient>
- <linearGradient id="shaft"><stop stop-color="#96babb"/><stop offset=".52" stop-color="white"/><stop offset="1" stop-color="#dae7e6"/></linearGradient>
- <linearGradient id="rim"><stop stop-color="#789b99"/><stop offset=".32" stop-color="#f3f8f2"/><stop offset=".65" stop-color="white"/><stop offset="1" stop-color="#7eaaa7"/></linearGradient>
- <radialGradient id="cork" cx=".3" cy=".4" r=".77"><stop stop-color="#fff"/><stop offset=".58" stop-color="#f2f7f3"/><stop offset=".82" stop-color="#cedfda"/><stop offset="1" stop-color="#8cafab"/></radialGradient>
- <linearGradient id="band"><stop stop-color="#0a2f32"/><stop offset=".37" stop-color="#22534c"/><stop offset=".74" stop-color="#07292a"/><stop offset="1" stop-color="#061e20"/></linearGradient>
- <clipPath id="cut"><path d="M0 0H420V216H0Z"/></clipPath>
- <filter id="s" x="-.5" y="-.3" width="2" height="2"><feDropShadow dx="4" dy="10" stdDeviation="6" flood-color="#003e32" flood-opacity=".36"/></filter>
- <g id="feather">
- <path d="M-1.4 4L-2-45L2-45L1.4 4Z" fill="url(#shaft)"/>
- <path d="M0 -125 Q-14 -121 -14 -105L-10 -58Q-9 -44 0 -29Q9 -43 10 -58L14 -105Q14 -121 0 -125Z" fill="url(#plume)" stroke="#97b5b5" stroke-width=".65"/>
- <path d="M0 -122Q-11 -117 -12 -105L-8 -54L0 -36Z" fill="#fff" opacity=".45"/><path d="M-3.30 -46.00L0 -38.00L3.30 -46.00" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-4.87 -50.75L0 -42.75L4.87 -50.75" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-6.44 -55.50L0 -47.50L6.44 -55.50" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-8.00 -60.25L0 -52.25L8.00 -60.25" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-9.57 -65.00L0 -57.00L9.57 -65.00" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-11.14 -69.75L0 -61.75L11.14 -69.75" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -74.50L0 -66.50L12.00 -74.50" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -79.25L0 -71.25L12.00 -79.25" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -84.00L0 -76.00L12.00 -84.00" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -88.75L0 -80.75L12.00 -88.75" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -93.50L0 -85.50L12.00 -93.50" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -98.25L0 -90.25L12.00 -98.25" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -103.00L0 -95.00L12.00 -103.00" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -107.75L0 -99.75L12.00 -107.75" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-12.00 -112.50L0 -104.50L12.00 -112.50" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-9.45 -117.25L0 -109.25L9.45 -117.25" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path d="M-6.60 -122.00L0 -114.00L6.60 -122.00" stroke="#90aead" stroke-width=".52" opacity=".38" fill="none"/><path fill="url(#shaft)" d="M-2 -32L0 -120L2 -32Z"/>
- <path stroke="white" stroke-width=".8" d="M0 -5V-103"/>
- </g>
-</defs>
-<g clip-path="url(#cut)">
-<path d="M0 216L90 0H420V216Z" fill="url(#courtpaint)"/>
-<g transform="matrix(.92 -.43 .66 .75 0 0)" fill="none" stroke="#eafff3" opacity=".21">
-<path stroke-width="3.5" d="M-84 185H438M-20 365H438M60 92V500M204 185V365M304 0V490M327 -5V485"/>
-<path d="M-20 310H438" stroke-width="2.5"/>
-</g>
-<path fill="#9fe942" d="M185 246L440 75V128L277 243Z" opacity=".18"/>
-<path fill="#025c49" d="M214 255L428 102V226Z" opacity=".34"/>
-<path fill="url(#air)" d="M244 102L398 -7H415L246 106ZM217 93L370 -30H379L220 96ZM245 146L440 19V26Z"/>
-<path fill="#d4fa73" d="M94 122L183 49L103 119ZM283 137L381 83L349 104Z" opacity=".82"/>
-<path d="M72 177L185 94M227 184L283 155M156 49L200 13M198 190L221 177" stroke="#ecffaa" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
-<g transform="translate(170 146) rotate(56) scale(1.04)" filter="url(#s)"><use href="#feather" transform="translate(3.90 -3.63) rotate(3.45) scale(0.981 1.125)" opacity="0.87"/><use href="#feather" transform="translate(-3.90 -3.63) rotate(-3.45) scale(0.981 1.125)" opacity="0.87"/><use href="#feather" transform="translate(11.11 -3.08) rotate(9.83) scale(0.911 1.106)" opacity="0.87"/><use href="#feather" transform="translate(-11.11 -3.08) rotate(-9.83) scale(0.911 1.106)" opacity="0.87"/><use href="#feather" transform="translate(16.63 -2.06) rotate(14.72) scale(0.781 1.071)" opacity="0.87"/><use href="#feather" transform="translate(-16.63 -2.06) rotate(-14.72) scale(0.781 1.071)" opacity="0.87"/><use href="#feather" transform="translate(19.62 -0.72) rotate(17.36) scale(0.612 1.025)" opacity="0.87"/><use href="#feather" transform="translate(-19.62 -0.72) rotate(-17.36) scale(0.612 1.025)" opacity="0.87"/><use href="#feather" transform="translate(-19.62 0.72) rotate(-17.36) scale(0.612 0.975)" opacity="1"/><use href="#feather" transform="translate(19.62 0.72) rotate(17.36) scale(0.612 0.975)" opacity="1"/><use href="#feather" transform="translate(-16.63 2.06) rotate(-14.72) scale(0.781 0.929)" opacity="1"/><use href="#feather" transform="translate(16.63 2.06) rotate(14.72) scale(0.781 0.929)" opacity="1"/><use href="#feather" transform="translate(-11.11 3.08) rotate(-9.83) scale(0.911 0.894)" opacity="1"/><use href="#feather" transform="translate(11.11 3.08) rotate(9.83) scale(0.911 0.894)" opacity="1"/><use href="#feather" transform="translate(-3.90 3.63) rotate(-3.45) scale(0.981 0.875)" opacity="1"/><use href="#feather" transform="translate(3.90 3.63) rotate(3.45) scale(0.981 0.875)" opacity="1"/><g stroke="url(#rim)" stroke-width="3.6" fill="none"><path d="M-31 -31Q-2 -22 31 -31M-29 -25Q-2 -16 29 -25M-25 -14Q-2 -7 25 -14"/></g>
-<path d="M-22 0L-23 12C-24 51 24 51 23 12L22 0Q0 6 -22 0Z" fill="url(#cork)"/>
-<path d="M-22 -1Q0 6 22 -1L23 11Q0 20 -23 11Z" fill="url(#band)"/>
-<path d="M-22 1Q0 8 22 1" fill="none" stroke="#dafa5d" stroke-width="2.8"/>
-<path d="M-19 17Q-15 34 0 34" stroke="#fff" stroke-opacity=".85" stroke-width="1.4" fill="none"/>
-</g>
-</g></svg>
-  <h1>羽毛球题库 <span>共 90 题</span></h1>
-  <div class="search-space">
-   <div class="search" role="search">
-    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-    <input id="q" placeholder="搜索题干、答案或拼音首字母" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="搜索题干、答案或拼音首字母" enterkeyhint="search" maxlength="600">
-    <kbd id="slash" title="按 / 聚焦搜索框">/</kbd>
-    <button id="clear" aria-label="清空搜索" title="清空搜索 (Esc)" hidden><kbd>Esc</kbd><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-   </div>
-  </div>
-  <div class="quick"><span>快速查找</span><button>发球违例</button><button>高远球</button><button>双打</button><button>场地</button><button>奥运会</button></div>
- </div>
- <div class="filter-bar">
-  <nav id="types" aria-label="筛选题型"></nav>
-  <button id="answers" role="switch" aria-checked="true"><span>显示答案</span><i></i></button>
- </div>
- <div id="count" role="status"></div>
- <section id="list" aria-label="题目列表"></section>
- <footer>题目及答案整理自两份课程资料。选项顺序可能不同，请核对答案文字。<button id="back">回到顶部</button></footer>
+<header><div class="wrap bar"><a class="brand" href="#home"><svg class="mark" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#142955" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 37L20 6H30L12 37ZM18 37L32 13L37 22L28 37ZM33 37L40 26L46 37Z" fill="#ff6937" stroke="none"/></g></svg>体育速查</a>
+<div class="spacer"></div><div id="clock" hidden><span id="time" role="timer">20:00</span><button id="play" aria-label="开始计时"></button><button id="reset" aria-label="重置计时" hidden data-icon="reset"></button></div>
+<button class="quiet" id="recent" aria-label="查询历史"><span data-icon="history"></span><span>查询历史</span></button>
+<button class="quiet" id="help" aria-label="使用说明"><span data-icon="help"></span><span>使用说明</span></button>
+</div></header>
+<main id="home" class="wrap">
+<section class="hero"><div><h1>体育题库速查</h1><p><b>1</b> 门科目 <i></i> <b>90</b> 道题</p></div><svg class="heroArt" viewBox="0 0 520 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#142955" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="dot" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" fill="#85b6fa" stroke="none"/></pattern></defs><path d="M170 0H500L350 165H50Z" fill="url(#dot)" opacity=".35" stroke="none"/><path d="M-80 319C85 285 150 204 305 204C454 204 460 -22 615 -22" fill="none" stroke="#ff6738" stroke-width="136"/><path d="M-80 319C85 285 150 204 305 204C454 204 460 -22 615 -22" fill="none" stroke="#ffd5ad" transform="translate(-28.86 -39)" stroke-width="1.65"/><path d="M-80 319C85 285 150 204 305 204C454 204 460 -22 615 -22" fill="none" stroke="#ffd5ad" transform="translate(-8.88 -12)" stroke-width="1.65"/><path d="M-80 319C85 285 150 204 305 204C454 204 460 -22 615 -22" fill="none" stroke="#ffd5ad" transform="translate(11.10 15)" stroke-width="1.65"/><path d="M-80 319C85 285 150 204 305 204C454 204 460 -22 615 -22" fill="none" stroke="#ffd5ad" transform="translate(31.08 42)" stroke-width="1.65"/><path d="M38 137L192 98 M84 142L151 122 M184 50L264 29 M13 101L86 84 M405 18L436 12 M409 31L453 21" fill="none" stroke="#7dacf9" stroke-width="3"/><g transform="translate(108 61)"><path d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffdf3" stroke="none"/></g><g transform="translate(460 151)"><path d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffdf3" stroke="none"/></g><g transform="translate(292 22)"><path d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffdf3" stroke="none"/></g><g transform="translate(394 52)"><path d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffdf3" stroke="none"/></g><g transform="translate(214 5) scale(2.12) rotate(-32 48 43)"><circle cx="48" cy="43" r="32" fill="#ff783c"/><path d="M18 54Q56 75 75 26A32 32 0 0 1 18 54" fill="#142955" stroke="none" opacity=".13"/><path d="M16 43H80 M48 11V75 M27 19C45 30 45 56 27 67 M69 19C51 30 51 56 69 67" fill="none" /><path d="M25 32Q29 23 40 20" fill="none" stroke="white" opacity=".68" stroke-width="3"/></g><g transform="translate(105 16) scale(1.4) rotate(48 48 44)"><path d="M39 62L20 14Q20 7 29 9L34 12Q39 3 47 10Q54 3 61 11Q73 5 76 14L57 62Z" fill="#fffdf3" /><path d="M34 12L43 58L47 10L52 58L61 11 M25 27Q48 23 71 27 M29 35Q48 32 67 35 M33 44H63" fill="none" /><path d="M36 55H60V63H36Z" fill="#5986fb" /><path d="M36 63H60V68A12 12 0 0 1 36 68Z" fill="#fffdf3" /><path d="M38 70Q48 74 58 70" fill="#ff783c" /></g><g transform="translate(365 84) scale(1.15) rotate(-32 48 43)"><circle cx="48" cy="43" r="32" fill="#b8de52"/><path d="M18 54Q56 75 75 26A32 32 0 0 1 18 54" fill="#142955" stroke="none" opacity=".13"/><path d="" fill="none" /><path d="M25 32Q29 23 40 20" fill="none" stroke="white" opacity=".68" stroke-width="3"/><path d="M28 19C49 32 42 50 18 54 M68 67C47 54 54 36 78 32" fill="none" stroke="#fffef0" stroke-width="5"/></g><path d="M210 160Q330 142 419 68" fill="none" stroke="#fffbe9" stroke-width="3"/></g></svg></section>
+<div class="subnav"><h2>选择科目</h2><nav id="categories" aria-label="科目分类"></nav>
+<label class="subsearch"><span data-icon="search"></span><input type="search" placeholder="搜索科目" aria-label="搜索科目" autocomplete="off" id="filter"><kbd>/</kbd></label></div>
+<div id="grid"></div>
+<p class="foot">查询历史与收藏仅保存在当前浏览器</p>
 </main>
-<dialog id="guide" aria-labelledby="guide-title">
- <div class="d-head"><h2 id="guide-title">使用说明</h2><button class="icon-btn" aria-label="关闭说明" id="close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
- <div class="guide-body">
-  <h3>怎样查得更快？</h3>
-  <p>输入题干里的几个字，结果会即时更新。用空格组合关键词，例如 <button data-search="双打 换发球">双打 换发球</button>。也可以搜答案、比分 <button data-search="4:6">4:6</button> 或拼音首字母 <button data-search="gyq">gyq</button>（高远球）。</p>
-  <ul><li><kbd>/</kbd> 定位搜索框并选中当前文字</li><li><kbd>Esc</kbd> 清空搜索，继续输入下一题</li><li><kbd>Enter</kbd> 选中搜索词，直接输入替换</li><li><kbd>↑</kbd> <kbd>↓</kbd> 在搜索结果间移动</li></ul>
-  <h3>怎样核对答案？</h3>
-  <p>点击题干或右侧展开按钮查看原文。标注的字母沿用资料顺序，优先核对答案文字。“全选”沿用资料标注，部分题目没有列全选项。</p>
-  <p>共收录 90 题，来自《8.羽毛球题库.xlsx》和《8.羽毛球-2.docx》。同题的不同写法均可搜索。表格第 1 行只有“错误”，缺少题干，未单独收录。第 88 行的答案由同题记录补充。</p>
-  <h3>计时与收藏</h3>
-  <p>计时 20 分钟，可暂停或重置。时间到后仍可查题。点星号收藏，关闭“显示答案”可逐题自测。收藏和计时保存在当前浏览器。</p>
- </div>
-</dialog>
-<div role="status" id="toast" hidden></div>
+<main id="subject" class="inner" hidden>
+<div class="return"><a href="#home" class="backhome"><span data-icon="left"></span>全部科目</a><span>/</span><span id="crumb"></span></div>
+<section id="heading"></section>
+<section id="sticky">
+<div class="query"><span data-icon="search"></span><input id="q" type="text" placeholder="搜题干、答案、选项或拼音首字母" aria-label="搜索题干、答案或拼音首字母" autocomplete="off" spellcheck="false" maxlength="600" enterkeyhint="search">
+<kbd id="slash">/</kbd><button id="clear" title="清空搜索 (Esc)" hidden aria-label="清空搜索" data-icon="x"></button></div>
+<div id="bar2"><nav id="tabs" aria-label="筛选题型"></nav><button id="switch" role="switch" aria-checked="true"><i></i>显示答案</button></div></section>
+<div id="quick"></div><div id="status" role="status"></div>
+<div id="list"></div>
+<div id="tail"></div><button class="top" data-icon="up" id="up" hidden aria-label="回到搜索框"></button>
+</main>
+<dialog id="dialog"><div class="modalHead"><h2></h2><button data-icon="x" aria-label="关闭" id="close"></button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 以使用本地搜索。</noscript>
 <script>
-const bank=[{"id":42,"kind":"单选","q":"羽毛球球网中央高度是（　）。","a":"1.524米","x":[[42,"羽毛球球网中央高度是--","1.524米"]],"w":[43,"羽毛球球网中央高度是（1.524米）"],"tags":"网高 球网高度 中间高度 球网中心 网中央 网中间 1.524m"},{"id":15,"kind":"判断","q":"羽毛球重量为4.74-5.50克。","a":"正确","x":[[74,"羽毛球重量为4.74-5.50克","正确"]],"w":[16,"羽毛球重量为4.74-5.50克。（√）"],"tags":"球重 重量 克数 4.74克 5.5克"},{"id":84,"kind":"多选","q":"羽毛球场地我们一般分为（　）。","a":"前场、中场、后场","x":[[60,"羽毛球场地我们一般分为","前场、中场、后场"]],"w":[85,"羽毛球场地我们一般分为（前场、中场、后场）"],"tags":"场地划分 区域"},{"id":52,"kind":"单选","q":"从地面算起，网柱高（　），直径（　）。","a":"高 1.55 米，直径 4 厘米","x":[[56,"从地面算起，网柱高--，直径--","1.55米、4厘米"]],"w":[53,"从地面算起，网柱高（1.55米），直径（4厘米）"],"tags":"网柱高度 网柱直径 网高"},{"id":53,"kind":"单选","q":"羽毛球由羽毛和球托两部分组成，应有多少根羽毛固定在球托部？","a":"16 根","x":[[20,"羽毛球由羽毛和球托两部分组成，应有多少根羽毛固定在球托部","16根"]],"w":[54,"羽毛球由羽毛和球托两部分组成，应有16根羽毛固定在球托部。"],"tags":"羽毛数量 几根 根数"},{"id":14,"kind":"判断","q":"羽毛球长度为62-70毫米，每一个球的羽毛从球托面到羽毛尖的长度可以不一致。","a":"错误","x":[[79,"羽毛球长度为62-70毫米，每一个球的羽毛从球托面到羽毛尖的长度可以不一致","错误"]],"w":[15,"羽毛球长度为62-70毫米，每一个球的羽毛从球托面到羽毛尖的长度可以不一致。（×）"],"tags":"羽毛长度 一样长"},{"id":186,"kind":"单选","q":"羽毛球场地是用宽（　）的白（黄）线画出的一个长（　）、单打宽（　）、双打宽（　）的长方形。","a":"线宽 40 毫米，长 13.40 米，单打宽 5.18 米，双打宽 6.10 米","x":[[86,"羽毛球场地是用宽（）的白(黄)线画出的一个长（）单打宽（）双打宽（）的长方形.","40毫米、13.40米、 5.18米、 6.10米"]],"tags":"球场尺寸 场地长度 场地宽度 单打场地 双打场地 单打宽度 双打宽度 球场长宽 边线 线宽 画线 标准场地"},{"id":112,"kind":"判断","q":"球网的两端必须与网柱系紧，它们之间可以有缺缝。","a":"错误","x":[[12,"球网的两端必须与网柱系紧,它们之间可以有缺缝","错误"]],"tags":"球网 缝隙"},{"id":23,"kind":"判断","q":"羽毛球的飞行速度取决于羽毛球的重量。","a":"正确","x":[[3,"羽毛球的飞行速度取决于羽毛球的重量","正确"]],"w":[24,"羽毛球的飞行速度取决于羽毛球的重量。（√）"],"tags":"球速"},{"id":39,"kind":"单选","q":"依据规则，拍头长度或拍框长度不得长于（　）毫米。","a":"290 毫米","x":[[19,"根据规则，拍头长度或拍框长度不得长于--毫米","290毫米"]],"w":[40,"依据规则，拍头长度或拍框长度不得长于（290）毫米。D"],"letter":"D","tags":"球拍长度 尺寸 拍框"},{"id":55,"kind":"单选","q":"羽毛球比赛规则调整为使用固定高度发球，发球的击球点应低于距场地地面高度（　）米。","a":"1.15 米","x":[[13,"羽毛球比赛规则调整为使用固定高度发球，固定高度为发球的击球点应低于距场地地面高度--米","1.15米"]],"w":[56,"羽毛球比赛规则调整为使用固定高度发球，固定高度为发球的击球点应低于距场地地面高度1.15米。"],"tags":"固定发球高度 发球高度限制 发球高度 1.15m"},{"id":21,"kind":"判断","q":"羽毛球发球高度都能超过1.25米。","a":"错误","x":[[8,"羽毛球发球高度都能超过1.25米","错误"]],"w":[22,"羽毛球发球高度都能超过1.25米。（×）1.15米"],"tags":"发球限定高度 1.15","note":"文档另注“1.15米”。注意题干的数值和“超过”两字。"},{"id":13,"kind":"判断","q":"发球技术中，根据握拍不同，可分为正手发球和反手发球。","a":"正确","x":[[4,"发球技术中，根据握拍不同，可分为正手发球和反手发球","正确"]],"w":[14,"发球技术中，根据握拍不同，可分为正手发球和反手发球。（√）"]},{"id":85,"kind":"多选","q":"羽毛球发球中，按照发出的球在空中飞行的弧度和落点，可以将发球分为哪几种？","a":"高远球、平高球、平快球、网前球（全选）","x":[[25,"羽毛球发球中按照发出去的球在空中飞行的弧度和落点，可以将发球分为","高远球、平高球、平快球、网前球"]],"w":[86,"羽毛球发球中按照发出的球在空中飞行的弧度和落点，可以将发球分为？（高远、平高、平快、网前）（全选）"],"tags":"发球种类 分类"},{"id":77,"kind":"多选","q":"下列哪些球应判为发球违例？","a":"发球高度超过固定高度 1.15 米、发球时脚步移动、发球开始后挥拍不连贯","x":[[70,"羽毛球发球中哪些球应判为发球违例","发球高度搞过固定高度1.15米、发球时脚步移动、发球开始挥拍不连贯"]],"w":[78,"下列哪些球应判为发球违例？（发球击中球托除外，其余都是）"],"tags":"发球违例 发球犯规 过高","note":"文档提示排除“发球击中球托”。表格中“搞过”按“超过”整理。"},{"id":6,"kind":"判断","q":"发球员在接发球员未做好接发球准备时开始发球是允许的。","a":"错误","x":[[50,"发球员在接发球员未做好接发球准备开始发球是允许的","错误"]],"w":[7,"发球员在接发球员未做好接发球准备开始发球是允许的。（×）"]},{"id":3,"kind":"判断","q":"羽毛球比赛中，运动员一旦开始发球，发球员球拍击中或未击中球，即为发球结束。","a":"正确","x":[[51,"羽毛球比赛中，运动员一旦发球开始，发球员球拍击中或未击中球，即为发球结束","正确"]],"w":[4,"羽毛球比赛中，运动员一旦开始发球，发球员球拍击中或未击中球，即为发球结束。（√）"]},{"id":46,"kind":"单选","q":"正手发高远球站位中，应该离前发球线（　），靠近（　）。","a":"离前发球线 1 米，靠近中线","x":[[75,"正手发高远球站位中，应该离发球线--米，靠近--","1米、中线"]],"w":[47,"正手发高远球站位中，应该离前发球线（1米），靠近（中线）"],"tags":"站位距离 前发球线距离"},{"id":26,"kind":"判断","q":"正手发高远球站位没有限制，前场、中场或后场都可以。","a":"错误","x":[[5,"正手发高远球站位没有限制，前场、中场或后场都可以","错误"]],"w":[27,"正手发高远球站位没有限制。（×）"],"tags":"高远球 站位限制","note":"文档中的题干较短，表格补充了三种站位。"},{"id":73,"kind":"多选","q":"正手发高远球动作要领大致可以分为哪几部分？","a":"全选","x":[],"w":[74,"正手发高远球动作要领大致可以分为哪几部分？（全选）"],"tags":"动作阶段","note":"文档标为全选，未列出具体选项。"},{"id":25,"kind":"判断","q":"羽毛球比赛中，下一局开始发球方应该为上一局胜者。","a":"正确","x":[[10,"羽毛球比赛中，下一局开始发球方应该为上一局胜者","正确"]],"w":[26,"羽毛球比赛中，下一局开始发球方应该为上一局胜者。（√）"],"tags":"发球权 胜方"},{"id":30,"kind":"单选","q":"羽毛球比赛每局的间歇时间为（　），每局比分为 11 分时的间歇时间为（　）。","a":"局间 2 分钟，局内到 11 分时 1 分钟","x":[[14,"羽毛球比赛每局的间歇时间为--，每局中比分为11分时的间歇时间为--","2分钟、1分钟"]],"w":[31,"羽毛球比赛每局的间歇时间为（2分钟），每局比分为11分时的间歇时间为（1分钟）A"],"letter":"A","tags":"局间休息 中场休息 暂停 间隔 间隙 11分 60秒 120秒"},{"id":48,"kind":"单选","q":"一场三局的比赛中，运动员共交换（　）次场区。","a":"3 次","x":[[15,"一场三局的比赛中，运动员共交换--次场区","3次"]],"w":[49,"一场三局的比赛中，运动员共交换（3）次场区。"],"tags":"交换场地 交换场区 换边 次数"},{"id":64,"kind":"多选","q":"羽毛球比赛中正确的是（　）。","a":"单项比赛三局两胜制；21:20 继续比赛，22:20 本局结束；30:29 比赛结束，30 分一方获胜","x":[[71,"羽毛球比赛中正确的是","单项比赛三局两胜制、比分为21:30继续比赛，22:20本局比赛结束、比分30:29比赛结束，30一方胜"]],"w":[65,"羽毛球比赛中正确的是（单项比赛三局两胜制；比分为21:20，继续比赛，22:20，结束比赛；比分30:29，比赛结束，30分一方获胜）"],"tags":"比分 计分规则 计分制 比赛制度 21分 21平 局数","note":"文档写“21:20，继续比赛”，表格写“21:30继续比赛”。上方按文档显示。"},{"id":83,"kind":"多选","q":"比赛开始前应先挑边，赢方有权选择（　）。","a":"先发球、先接发球、先选择场地","x":[[31,"比赛开始前、应先挑边，赢方有权选择","先发球、先接发球、先选择场地"]],"w":[84,"比赛开始前、应先挑边，赢方有权选择（先发球、先接发球、先选择场地）"],"tags":"挑边权 选边 选择权"},{"id":78,"kind":"多选","q":"羽毛球比赛中哪种情况可以判为死球？","a":"球触及地面、球被动触及运动员身体、球挂在网上或停留在网顶","x":[[29,"羽毛球比赛中哪种情况可以判为死球","球触及地面、球被动触及运动员身体、球挂网上或者停留在网顶"]],"w":[79,"羽毛球比赛中哪种情况可以判为死球？（球触及地面、球被动触及运动员身体、球挂网上或停留在网顶）"],"tags":"死球情况"},{"id":63,"kind":"多选","q":"羽毛球发球被判“违例”，下列哪种处理情况是错误的？","a":"重发球、发球方失一分并继续发球、双方都不得分","x":[[48,"羽毛球发球被判“违例”，下列哪种处理情况是错误的","重发球、发球方失一分，继续发球、双方都不得分"]],"w":[64,"羽毛球被判“违例”，下列哪种处理情况是错误的？（重发、发球失分并继续发、双方都不得分）"],"tags":"发球违例","note":"此题选处理错误的选项。表格的题干明确指发球违例。"},{"id":61,"kind":"多选","q":"临场裁判员宣判“重发球”，哪种情况是正确的？","a":"全选","x":[[32,"临场裁判员宣判“重发球”，哪种情况是正确的","遇不能遇见或意外情况发生，应....（全选）"]],"w":[62,"临场裁判员宣判“重发球”，哪种情况是正确的？（全选）"],"tags":"重新发球 重发","note":"表格仅列出部分选项，文档和表格均标为全选。"},{"id":36,"kind":"单选","q":"A、B 对阵 C、D 的双打比赛中，A 发球，C 接发球，比分 0:0，换发球，此时（　）发球。","a":"D 发球","x":[[52,"A\\B、C\\D进行的双打比赛中，A发球，C接发球，比分0:0，换发球，此时--发球","B选项:D"]],"w":[37,"A\\B、C\\D进行的双打比赛中，A发球，C接发球，比分0:0，换发球，此时（D）发球。B"],"letter":"B","tags":"双打 发球顺序 零比零 0比0 双打发球","note":"B 是资料中的选项编号，D 是发球员的代号。"},{"id":37,"kind":"单选","q":"A、B 对阵 C、D 的双打比赛中，A 发球，C 接发球，比分 4:6，换发球，此时比分（　），发球员为（　）。","a":"7:4，D 发球","x":[[41,"A\\B、C\\D进行的双打比赛中，A发球，C接发球，比分为4:6，换发球，此时比分--，发球员为--","7:4、D"]],"w":[38,"A\\B、C\\D进行的双打比赛中，A发球，C接发球，比分4:6，换发球，此时比分（7:4），发球员为（D）A"],"letter":"A","tags":"双打 发球顺序 四比六 4比6 双打发球","note":"A 是资料中的选项编号，D 是发球员的代号。"},{"id":35,"kind":"单选","q":"双打比赛中，发球员的顺序是（　）。","a":"首发球员 → 首接发球员的同伴 → 首发球员的同伴 → 首接发球员","x":[[16,"双打比赛中，发球员的顺序--","首发球员、首接发球员的同伴、首发球员的同伴、首接发球员"]],"w":[36,"双打比赛中，发球员的顺序（首发球员、首接发球员的同伴、首发球员的同伴、首接发球员）B"],"letter":"B","tags":"发球次序 换发球顺序 双打轮转 双打发球 双打发球轮次"},{"id":82,"kind":"多选","q":"双打比赛中执行战术的基本原则（　）。","a":"知己知彼、以我为主、随机应变","x":[[58,"双打比赛中执行战术的基本原则","知己知彼、以我为主、随机应变"]],"w":[83,"双打比赛中执行战术的基本原则（知己知彼、以我为主、随机应变）"],"tags":"双打战术"},{"id":79,"kind":"多选","q":"双打比赛中常见的组合技术打法类型（　）。","a":"全选","x":[[44,"双打比赛中常见的组合技术打法类型","攻弱战术...（全选）"]],"w":[80,"双打比赛中常见的组合技术打法类型（全选）"],"tags":"双打战术","note":"表格只列出开头“攻弱战术…”。"},{"id":1,"kind":"判断","q":"双打比赛中，运动员应多采用高远球。","a":"错误","x":[[9,"双打比赛中，运动员应多采用高远球。","错误"]],"w":[2,"双打比赛中，运动员应多采用高远球。（×）"],"tags":"双打 高球"},{"id":7,"kind":"判断","q":"双打比赛中，临场裁判员可以不用宣告接发球运动员姓名或单位。","a":"错误","x":[[63,"双打比赛中，临场裁判员可以不用宣告接发球员姓名或单位","错误"]],"w":[8,"双打比赛中，临场裁判员可以不用宣告接发球运动员姓名或单位。（×）"],"tags":"宣报姓名"},{"id":173,"kind":"判断","q":"战术中常见组合技术打法中攻弱战术多用在单打比赛中。","a":"错误","x":[[73,"战术中常见组合技术打法中攻弱战术多用在单打比赛中","错误"]],"tags":"双打 攻弱"},{"id":5,"kind":"判断","q":"在单打比赛中，一般采用比较积极的打法为拉开突击。","a":"正确","x":[[78,"在单打比赛中，一般采用比较积极的打法为拉开突击","正确"]],"w":[6,"在单打比赛中，一般采用比较积极的打法为拉开突击。（√）"]},{"id":29,"kind":"单选","q":"羽毛球比赛中，对于比自己身高高很多的选手，不应多采用（　）。","a":"后场高球","x":[[55,"羽毛球比赛中，对于比自己身高高很多的选手，不应多采用--","后场高球"]],"w":[30,"羽毛球比赛中，对于比自己身高高很多的选手，不应多采用（后场高球）B"],"letter":"B","tags":"个子高 身材高"},{"id":177,"kind":"多选","q":"羽毛球比赛中，运用战术达到的目的是（　）。","a":"全选","x":[[77,"羽毛球比赛中，运用战术达到目的是","调动对方位置...（全选）"]],"tags":"战术目的","note":"表格只列出开头“调动对方位置…”。"},{"id":74,"kind":"多选","q":"羽毛球常见的正确握拍技术有？","a":"正手握拍、反手握拍","x":[[24,"羽毛球常见的正确握拍技术有","正手握拍、反手握拍"]],"w":[75,"羽毛球常见的正确握拍技术有？（正手、反手）"],"tags":"握拍方法"},{"id":8,"kind":"判断","q":"正手握拍时，大拇指是发力指，食指是支撑指。","a":"错误","x":[],"w":[9,"正手握拍时，大拇指是发力指，食指是支撑指。（×）"],"tags":"正手握拍 拇指"},{"id":38,"kind":"单选","q":"反手握拍技术中，发力指为（　），支撑指为（　）。","a":"发力指是大拇指，支撑指是食指","x":[[18,"反手握拍技术中，发力指为--，支撑指--","大拇指、食指"]],"w":[39,"反手握拍技术中，发力指为（大拇指），支撑指为（食指）B"],"letter":"B","tags":"反手握拍 拇指"},{"id":180,"kind":"判断","q":"羽毛球握拍技术有正手握拍法和反手握拍法。","a":"正确","x":[[80,"羽毛球握拍技术有正手握拍法和反手握拍法","正确"]],"tags":"握拍方法"},{"id":27,"kind":"判断","q":"羽毛球握拍中，可以采用拳头式握拍进行击球或发球。","a":"错误","x":[],"w":[28,"羽毛球握拍中，可以采用拳头式握拍进行击球或发球。（×）"],"tags":"拳式 握法"},{"id":72,"kind":"多选","q":"握拍法的重点为？","a":"放松、灵活","x":[],"w":[73,"握拍法的重点为？（放松、灵活）"],"tags":"握拍要点"},{"id":51,"kind":"单选","q":"正手击高远球的击球点位于（　）。","a":"右肩的正前上方","x":[[67,"正手击高远球的击球点位于--","右肩的正前上方"]],"w":[52,"正手击高远球的击球点位于（右肩的正前上方）"],"tags":"击球位置 右肩前上方"},{"id":12,"kind":"判断","q":"正手击高远球的击球点在右肩的后方。","a":"错误","x":[[2,"正手击高远球的击球点在右肩的后方","错误"]],"w":[13,"正手击高远球的击球点在右肩的后方。（×）"],"tags":"正手击高球 击球位置"},{"id":41,"kind":"单选","q":"正手击高远球时，击球瞬间主要靠（　）。","a":"手腕","x":[[68,"正手击高球时，击球瞬间发力主要靠--","手腕"]],"w":[42,"正手击高远球时，击球瞬间主要靠（手腕）C"],"letter":"C","tags":"手腕发力"},{"id":16,"kind":"判断","q":"正手击高远球时，击球瞬间主要靠手指发力。","a":"错误","x":[[49,"正手击高球时，击球瞬间主要靠手指发力","错误"]],"w":[17,"正手击高远球时，击球瞬间主要靠手指发力。（×）"],"tags":"高远球 手指发力"},{"id":45,"kind":"单选","q":"高远球的路线轨迹又高又远，落点在对方场区（　）周围的球称之为高远球。","a":"后场","x":[[66,"高远球的路线轨迹又高又远，落点在对方场区--周围的球称之为高远球","后场"]],"w":[46,"高远球的路线轨迹又高又远，落点在对方场区（后场）周围的球称之为高远球。"],"tags":"高远球落点"},{"id":86,"kind":"多选","q":"羽毛球击球技术中属于高手球的有（　）。","a":"高远球、吊球、杀球","x":[[53,"羽毛球击球技术中属于高手球的有","高远球 吊球 杀球"]],"w":[87,"羽毛球击球技术中属于高手球的有（高、吊、杀）ABD"],"letter":"ABD","tags":"上手球 高手击球"},{"id":24,"kind":"判断","q":"羽毛球比赛中，正手杀球技术比反手杀球技术威胁性大。","a":"正确","x":[[82,"羽毛球比赛时，正手杀球技术比反手杀球技术威胁性大","正确"]],"w":[25,"羽毛球比赛中，正手杀球技术比反手杀球技术威胁性大。（√）"]},{"id":22,"kind":"判断","q":"正手吊球的练习方法可采用定点吊斜线、定点吊直线、移动中吊球等练习来体会拍面的切击球动作。","a":"正确","x":[[6,"正手吊球的练习方法可采用定点斜线、定点吊直线、移动中吊球等练习来体会拍面的切击球动作","正确"],[88,"正手吊球练习方法可采用定点吊斜线，定点吊直线，移动中吊球等练习来体会拍面的切击球动作",null]],"w":[23,"正手吊球的练习方法可采用定点吊斜线、定点吊直线、移动中吊球等练习来体会拍面的切击球动作。（√）"],"tags":"练习方法","note":"表格第 88 行没有答案。此处依据第 6 行和文档的同题答案。"},{"id":71,"kind":"多选","q":"下列属于网前击球技术的是（　）。","a":"扑球、搓球、放网前球","x":[[26,"下列属于网前击球技术是","扑球、搓球、放网前球"]],"w":[72,"下列属于网前击球技术的是（除了高远）"],"tags":"网前技术","note":"文档提示排除高远球。"},{"id":20,"kind":"判断","q":"羽毛球网上击球的主要进攻技术有搓球、挑球和放网。","a":"错误","x":[[35,"羽毛球网上击球的主要进攻的技术有搓球、挑球和放网","错误"]],"w":[21,"羽毛球网上击球主要进攻的技术有搓球、挑球和放网。（×）"],"tags":"网前进攻"},{"id":34,"kind":"单选","q":"扑球属于（　）技术。","a":"网前击球","x":[[54,"扑球属于--技术","网前击球"]],"w":[35,"扑球属于（网前击球）技术。B"],"letter":"B"},{"id":60,"kind":"多选","q":"下列哪些击球技术不能使球产生旋转翻滚的效果？","a":"放网、挑球、杀球","x":[[85,"下列哪些击球技术不能使球产生旋转翻滚的效果","放网，挑球，杀球"]],"w":[61,"下列哪些击球技术不能使球产生旋转翻滚的效果？（放网、挑球、杀球）"],"tags":"旋转球 翻转"},{"id":49,"kind":"单选","q":"下列哪种球不是后场所用？","a":"搓球","x":[[83,"下列哪种球不是在后场所用的技术？","搓球"]],"w":[50,"下列哪种球不是后场所用？（搓球）"],"tags":"后场技术"},{"id":50,"kind":"单选","q":"下列属于中场击球技术的是（　）。","a":"接杀球","x":[[84,"下列属于中场击球技术的是","接杀球"]],"w":[51,"下列属于中场击球技术的是（接杀球）"],"tags":"中场技术"},{"id":62,"kind":"多选","q":"下列哪种球能在头顶接球（　）。","a":"高远球、吊球、网前球","x":[[61,"下列哪种球能在头顶接球","高远球、吊球、网前球"]],"w":[63,"下列哪种球能在头顶接球（高远、吊、网前）"],"tags":"头顶击球"},{"id":57,"kind":"单选","q":"下列哪一种不是羽毛球的基础步伐？","a":"蹦步","x":[[37,"羽毛球基础步伐中，哪一种不是","蹦步"]],"w":[58,"羽毛球基础步伐有并步、垫步、交叉步、蹬跨步。没有蹦步。"],"tags":"基本步法 基础步法 基本步伐","note":"文档列出的基础步伐有并步、垫步、交叉步、蹬跨步。"},{"id":70,"kind":"多选","q":"羽毛球步法中常见的基本步法有（　）。","a":"全选","x":[[69,"羽毛球步法中常见的基本步法有","并步...（全选）"]],"w":[71,"羽毛球步法中常见的基本步法有（全选）"],"tags":"步伐 基础步法","note":"表格只列出开头“并步…”。"},{"id":76,"kind":"多选","q":"下列哪些属于羽毛球专项速度练习内容（　）。","a":"听口令变速跑、快速立卧撑、跳绳","x":[[59,"下列哪些属于羽毛球专项速度练习内容","听口令变速跑、快速立卧撑、跳绳"]],"w":[77,"下列哪些属于羽毛球专项速度练习内容（听口令变速跑，快速立卧撑、跳绳）"],"tags":"速度训练"},{"id":67,"kind":"多选","q":"一场羽毛球比赛中，裁判员的种类分别为（　）。","a":"临场裁判员、发球裁判员、司线员","x":[[47,"一场羽毛球比赛中，裁判员的种类分别为","临床裁判员、发球裁判员、司线员"]],"w":[68,"一场羽毛球比赛中，裁判员的种类分别为（3个裁判，当然没有志愿者这一职务）（不过志愿者只要懂，是可以当裁判的）"],"tags":"裁判种类 裁判分类","note":"表格将“临场裁判员”写成“临床裁判员”。文档提示不选志愿者。"},{"id":68,"kind":"多选","q":"羽毛球比赛中临场裁判员的职责有哪些？","a":"组织运动员赛前挑边、比赛过程中报比分、与司线员保持眼神交流","x":[[46,"羽毛球比赛中临床裁判员的职责","组织运动员赛前挑边等事宜、比赛过程中报比分、比赛过程中与司线员要有眼神上的交流"]],"w":[69,"羽毛球比赛中临床裁判员的职责（不负责发球违例，有发球裁判员）"],"tags":"裁判职责 临场裁判","note":"两份资料均写作“临床裁判员”。文档提示不选负责发球违例。"},{"id":59,"kind":"多选","q":"下列哪些属于发球裁判员的职责范围？","a":"过手、过腰、踩线","x":[[62,"下列哪些属于发球裁判员的职责范围","过手、过腰、踩线"]],"w":[60,"下列哪些属于发球裁判员的职责范围？（过手、过腰、踩线）"],"tags":"发球裁判职责"},{"id":31,"kind":"单选","q":"比赛中司线员的任务职责为（　）。","a":"负责自己区域球的界内外","x":[[38,"比赛中司线员的任务职责为--","负责自己区域球的界内外"]],"w":[32,"比赛中司线员的任务职责为（负责自己区域球的界内外）A"],"letter":"A","tags":"边裁 界内 界外"},{"id":32,"kind":"单选","q":"比赛中运动员出现伤病，临场裁判员应该（　）。","a":"喊裁判长","x":[[39,"比赛中运动员出现伤病，临场裁判员应该--","喊裁判长"]],"w":[33,"比赛中运动员出现伤病，临场裁判员应该（喊裁判长）B"],"letter":"B","tags":"受伤"},{"id":9,"kind":"判断","q":"羽毛球比赛中，每一场比赛有5分钟的伤病处理时间。","a":"错误","x":[[7,"羽毛球比赛中，每一场比赛有5分钟的伤病处理时间","错误"]],"w":[10,"羽毛球比赛中，每一场比赛有5分钟的伤病处理时间。（×）"],"tags":"五分钟 受伤"},{"id":33,"kind":"单选","q":"比赛中，运动员多次要求喝水、擦汗，临场裁判员应该（　）。","a":"视情况定","x":[[40,"比赛中，运动员多次要求喝水、擦汗，临场裁判员应该--","视情况定"]],"w":[34,"比赛中，运动员多次要求喝水、擦汗，临场裁判员应该（视情况定）C"],"letter":"C","tags":"饮水"},{"id":47,"kind":"单选","q":"每一场羽毛球比赛中，整个比赛的节奏、好坏都由（　）决定。","a":"临场裁判员","x":[[17,"每一场羽毛球比赛中，整个比赛的节奏、好坏都由--决定","临场裁判员"]],"w":[48,"每一场羽毛球比赛中，整个比赛的节奏、好坏都有（临场裁判员）决定。"],"tags":"比赛节奏"},{"id":10,"kind":"判断","q":"在一场比赛中，运动员未经裁判许可，不允许离开场地。","a":"正确","x":[[34,"在一场比赛中，运动员未经裁判许可，不允许离开场地","正确"]],"w":[11,"在一场比赛中，运动员未经裁判许可，不允许离开场地。（√）"],"tags":"离场"},{"id":172,"kind":"多选","q":"羽毛球比赛方法有（　）种。","a":"全选（资料未注明数量）","x":[[72,"羽毛球比赛方法有--种","单循环赛...（全选）"]],"tags":"比赛方式 赛制 羽毛球比赛方法有几种","note":"表格写作“羽毛球比赛方法有--种”，仅给出“单循环赛…（全选）”，未注明数量。"},{"id":81,"kind":"多选","q":"羽毛球运动中常见的运动损伤有（　）。","a":"关节损伤、肌肉拉伤","x":[[27,"羽毛球运动中常见的运动损伤有","关节损伤、肌肉拉伤"]],"w":[82,"羽毛球运动中常见的运动损伤有（关节、肌肉）"],"tags":"运动伤害 受伤"},{"id":65,"kind":"多选","q":"羽毛球运动中，脚扭伤后不正确的处理方法有哪些？","a":"立即热敷、立即按摩、立即慢跑活动","x":[[30,"羽毛球运动中脚扭伤后不正确的处理方法","立即热敷、立即按摩、立即慢跑活动"]],"w":[66,"羽毛球运动中脚扭伤后不正确的处理方法（只有冷敷是正确的）"],"tags":"扭脚 崴脚 踝关节","note":"题干问的是不正确的处理方法。上方列出的是题库中的错误做法。"},{"id":4,"kind":"判断","q":"羽毛球运动中，肌肉拉伤的原因之一是准备活动做的不够充分。","a":"正确","x":[[11,"羽毛球运动中，肌肉拉伤的原因之一是准备活动做的不够充分","正确"]],"w":[5,"羽毛球运动中，肌肉拉伤的原因之一是准备活动做的不够充分。（√）"],"tags":"热身"},{"id":69,"kind":"多选","q":"羽毛球常见运动损伤的防范措施有（　）。","a":"全选","x":[[45,"羽毛球常见运动损伤的防范措施有","根据自身训练水平...（全选）"]],"w":[70,"羽毛球常见运动损伤的防范措施有（全选）"],"tags":"预防 避免受伤","note":"表格只列出开头“根据自身训练水平…”。"},{"id":40,"kind":"单选","q":"被大家普遍认可的现代羽毛球运动诞生在（　）。","a":"英国","x":[[76,"被大家普遍认可的现代羽毛球运动诞生在","英国"]],"w":[41,"被大家普遍认可的现代羽毛球运动诞生在（英国）A"],"letter":"A","tags":"起源 发源地 发明 国家"},{"id":80,"kind":"多选","q":"羽毛球规则演进主要分为哪几个阶段？","a":"全选","x":[[57,"羽毛球规则演进主要分为哪几个阶段","诞生阶段....（全选）"]],"w":[81,"羽毛球规则演进主要分为哪几个阶段？（全选）"],"tags":"规则发展","note":"表格只列出开头“诞生阶段…”。"},{"id":2,"kind":"判断","q":"羽毛球比赛在1988年汉城奥运会上，羽毛球被列为表演赛，在1992年的巴塞罗那奥运会最终设立羽毛球为正式比赛项目。","a":"正确","x":[[64,"羽毛球比赛在1988年汉城奥运会上，羽毛球被列为表演赛，在1992年的巴塞罗那奥运会最终设立羽毛球为正式比赛项目","正确"]],"w":[3,"羽毛球比赛在1988年汉城奥运会上，羽毛球被列为表演赛，在1992年的巴塞罗那奥运会最终设立羽毛球为正式比赛项目。（√）"],"tags":"汉城 巴塞罗那 正式项目"},{"id":44,"kind":"单选","q":"羽毛球混双项目被列为奥运会比赛正式项目在哪一年？","a":"1996年","x":[[22,"羽毛球混双项目被列为奥运会比赛正式项目在哪一年","1996年"]],"w":[45,"羽毛球混双项目被列为奥运会比赛正式项目在哪一年？（1996年）"],"tags":"混合双打 亚特兰大"},{"id":18,"kind":"判断","q":"羽毛球混双项目被列为奥运会比赛正式项目是悉尼奥运会。","a":"错误","x":[[81,"羽毛球混双项目被列为奥运会比赛正式项目是悉尼奥运会","错误"]],"w":[19,"羽毛球混双项目被列为奥运会比赛正式项目是悉尼奥运会。（×）"],"tags":"混合双打 悉尼"},{"id":56,"kind":"单选","q":"中国第一枚羽毛球奥运会金牌为（　）。","a":"女双","x":[[65,"中国第一枚羽毛球奥运会金牌为","女双"]],"w":[57,"中国第一枚羽毛球奥运会金牌为（女双）（1996年的亚特兰大奥运会增加了混双项目，自此羽毛球比赛的五个单项被固定下来。同时本届奥运会中国队也实现了金牌的突破——女双黄金组合葛菲/顾俊获得了中国历史上的第一枚羽毛球奥运金牌。）"],"tags":"首金 第一块 奥运金牌","note":"文档注明为 1996 年亚特兰大奥运会，葛菲、顾俊获得女双金牌。"},{"id":54,"kind":"单选","q":"中国羽毛球队在哪一年奥运会上包揽 5 个单项的 5 枚金牌？","a":"2012 年","x":[[21,"中国羽毛球队在哪一年奥运会上包揽5个单项的5枚金牌","2012年"]],"w":[55,"中国羽毛球队2012年在奥运会上包揽5个单项的5枚金牌。"],"tags":"奥运金牌 五枚 伦敦"},{"id":19,"kind":"判断","q":"北京奥运会羽毛球比赛中，中国队获得金牌数为 5 枚。","a":"错误","x":[[87,"北京奥运会羽毛球比赛中，中国队获金牌数5枚","错误"]],"w":[20,"北京奥运会羽毛球比赛中，中国队获得金牌数为5枚。（×）2012年"],"tags":"金牌数 五枚","note":"文档另注“2012年”。注意区分北京奥运会与 2012 年奥运会。"},{"id":66,"kind":"多选","q":"下列属于羽毛球比赛“三大杯”的比赛为（　）。","a":"尤伯杯、汤姆斯杯、苏迪曼杯","x":[[28,"下列属于羽毛球比赛“三大杯”的比赛为","尤伯杯、汤姆斯杯、苏迪曼杯"]],"w":[67,"下列属于羽毛球比赛“三大杯”的比赛为（反正不是世界杯）"],"tags":"三大赛事 三大团体赛 三大杯赛","note":"文档提示排除世界杯。"},{"id":11,"kind":"判断","q":"汤姆斯杯是男子单打比赛，尤伯杯是女子单打比赛，苏迪曼杯是混双比赛。","a":"错误","x":[[33,"汤姆斯杯是男子单打比赛，尤伯杯是女子单打比赛，苏迪曼杯是混双比赛","错误"]],"w":[12,"汤姆斯杯是男子单打比赛，尤伯杯是女子单打比赛，苏迪曼杯是混双比赛。（×）"],"tags":"男子女子单打 三大杯"},{"id":75,"kind":"多选","q":"羽毛球运动重要赛事中属于团体赛事的有（　）。","a":"汤姆斯杯、尤伯杯、苏迪曼杯","x":[[23,"羽毛球运动重要赛事中属于团体赛事的有","汤姆斯杯、尤伯杯、苏迪曼杯"]],"w":[76,"羽毛球运动重要赛事中属于团体赛事的有（除了世锦赛）"],"tags":"团体赛 三大杯","note":"文档提示排除世锦赛。"},{"id":43,"kind":"单选","q":"世界女子羽毛球团体锦标赛又称为（　）。","a":"尤伯杯羽毛球赛","x":[[43,"世界女子羽毛球团体锦标赛又称为--","尤伯杯羽毛球赛"]],"w":[44,"世界女子羽毛球团体锦标赛又称为（尤伯杯羽毛球赛）"],"tags":"尤杯 女团"},{"id":17,"kind":"判断","q":"汤姆斯杯羽毛球赛1948年创办，每三年举办一次。","a":"错误","x":[[36,"汤姆斯杯羽毛球赛1948年创办，每三年举办一次","错误"]],"w":[18,"汤姆斯杯羽毛球赛1948年创办，每三年举办一次。（×）"],"tags":"汤杯 周期"}];
-const syllables={"按":"an","案":"an","奥":"ao","巴":"ba","白":"bai","般":"ban","伴":"ban","办":"ban","包":"bao","保":"bao","报":"bao","杯":"bei","北":"bei","备":"bei","被":"bei","本":"ben","蹦":"beng","比":"bi","彼":"bi","必":"bi","避":"bi","边":"bian","编":"bian","变":"bian","遍":"bian","标":"biao","表":"biao","别":"bie","病":"bing","并":"bing","伯":"bo","补":"bu","不":"bu","步":"bu","部":"bu","擦":"ca","裁":"cai","材":"cai","踩":"cai","采":"cai","叉":"cha","产":"chan","场":"chang","常":"chang","长":"chang","超":"chao","撑":"cheng","称":"cheng","城":"cheng","成":"cheng","程":"cheng","持":"chi","尺":"chi","充":"chong","出":"chu","除":"chu","础":"chu","触":"chu","处":"chu","床":"chuang","创":"chuang","此":"ci","次":"ci","从":"cong","寸":"cun","搓":"cuo","措":"cuo","错":"cuo","达":"da","答":"da","打":"da","大":"da","代":"dai","单":"dan","旦":"dan","诞":"dan","当":"dang","档":"dang","到":"dao","得":"de","的":"de","蹬":"deng","等":"deng","低":"di","迪":"di","地":"di","第":"di","点":"dian","垫":"dian","吊":"diao","调":"diao","顶":"ding","定":"ding","懂":"dong","动":"dong","都":"dou","度":"du","端":"duan","短":"duan","段":"duan","断":"duan","队":"dui","对":"dui","敦":"dun","多":"duo","发":"fa","伐":"fa","法":"fa","翻":"fan","反":"fan","范":"fan","犯":"fan","方":"fang","防":"fang","放":"fang","菲":"fei","飞":"fei","分":"fen","份":"fen","缝":"feng","敷":"fu","负":"fu","该":"gai","干":"gan","高":"gao","搞":"gao","告":"gao","葛":"ge","格":"ge","隔":"ge","个":"ge","给":"gei","根":"gen","攻":"gong","共":"gong","够":"gou","顾":"gu","固":"gu","挂":"gua","关":"guan","贯":"guan","规":"gui","轨":"gui","滚":"gun","国":"guo","果":"guo","过":"guo","害":"hai","喊":"han","汗":"han","汉":"han","毫":"hao","好":"hao","号":"hao","喝":"he","和":"he","合":"he","很":"hen","后":"hou","弧":"hu","画":"hua","划":"hua","坏":"huai","踝":"huai","环":"huan","换":"huan","黄":"huang","挥":"hui","会":"hui","混":"hun","活":"huo","获":"huo","或":"huo","击":"ji","基":"ji","机":"ji","积":"ji","肌":"ji","迹":"ji","极":"ji","及":"ji","即":"ji","几":"ji","己":"ji","技":"ji","计":"ji","继":"ji","家":"jia","加":"jia","尖":"jian","间":"jian","肩":"jian","见":"jian","将":"jiang","交":"jiao","脚":"jiao","较":"jiao","接":"jie","阶":"jie","节":"jie","结":"jie","界":"jie","届":"jie","金":"jin","紧":"jin","锦":"jin","仅":"jin","进":"jin","近":"jin","京":"jing","经":"jing","径":"jing","局":"ju","举":"ju","据":"ju","具":"ju","距":"ju","决":"jue","均":"jun","俊":"jun","开":"kai","靠":"kao","可":"ke","克":"ke","空":"kong","口":"kou","库":"ku","跨":"kua","块":"kuai","快":"kuai","宽":"kuan","框":"kuang","况":"kuang","拉":"la","来":"lai","兰":"lan","揽":"lan","类":"lei","冷":"leng","厘":"li","离":"li","理":"li","历":"li","例":"li","立":"li","力":"li","连":"lian","练":"lian","两":"liang","量":"liang","了":"le","料":"liao","列":"lie","临":"lin","零":"ling","灵":"ling","领":"ling","另":"ling","令":"ling","留":"liu","流":"liu","六":"liu","路":"lu","轮":"lun","伦":"lun","罗":"luo","落":"luo","曼":"man","慢":"man","毛":"mao","枚":"mei","没":"mei","每":"mei","们":"men","米":"mi","免":"mian","面":"mian","秒":"miao","明":"ming","名":"ming","摩":"mo","拇":"mu","姆":"mu","目":"mu","哪":"na","那":"na","男":"nan","内":"nei","能":"neng","尼":"ni","年":"nian","扭":"niu","女":"nv","拍":"pai","排":"pai","牌":"pai","判":"pan","跑":"pao","平":"ping","破":"po","扑":"pu","普":"pu","期":"qi","其":"qi","起":"qi","前":"qian","切":"qie","情":"qing","球":"qiu","求":"qiu","区":"qu","取":"qu","去":"qu","权":"quan","全":"quan","拳":"quan","缺":"que","确":"que","然":"ran","热":"re","任":"ren","认":"ren","容":"rong","肉":"rou","弱":"ruo","塞":"sai","赛":"sai","三":"san","杀":"sha","伤":"shang","上":"shang","少":"shao","设":"she","身":"shen","神":"shen","生":"sheng","绳":"sheng","胜":"sheng","失":"shi","施":"shi","时":"shi","食":"shi","实":"shi","史":"shi","使":"shi","始":"shi","式":"shi","示":"shi","世":"shi","事":"shi","是":"shi","视":"shi","手":"shou","首":"shou","受":"shou","属":"shu","术":"shu","束":"shu","数":"shu","双":"shuang","水":"shui","瞬":"shun","顺":"shun","斯":"si","司":"si","死":"si","四":"si","松":"song","苏":"su","速":"su","算":"suan","随":"sui","损":"sun","所":"suo","它":"ta","汤":"tang","特":"te","提":"ti","题":"ti","体":"ti","挑":"tiao","跳":"tiao","听":"ting","停":"ting","同":"tong","头":"tou","突":"tu","团":"tuan","托":"tuo","外":"wai","崴":"wai","腕":"wan","网":"wang","威":"wei","违":"wei","围":"wei","为":"wei","未":"wei","位":"wei","文":"wen","问":"wen","我":"wo","卧":"wo","握":"wo","五":"wu","务":"wu","误":"wu","息":"xi","悉":"xi","习":"xi","系":"xi","隙":"xi","下":"xia","先":"xian","显":"xian","现":"xian","限":"xian","线":"xian","项":"xiang","效":"xiao","些":"xie","歇":"xie","斜":"xie","胁":"xie","写":"xie","新":"xin","心":"xin","型":"xing","形":"xing","行":"xing","性":"xing","姓":"xing","休":"xiu","须":"xu","许":"xu","序":"xu","续":"xu","宣":"xuan","旋":"xuan","选":"xuan","循":"xun","训":"xun","亚":"ya","眼":"yan","演":"yan","央":"yang","样":"yang","腰":"yao","要":"yao","也":"ye","一":"yi","依":"yi","移":"yi","宜":"yi","以":"yi","意":"yi","因":"yin","饮":"yin","英":"ying","应":"ying","赢":"ying","用":"yong","尤":"you","由":"you","有":"you","右":"you","又":"you","于":"yu","余":"yu","与":"yu","羽":"yu","域":"yu","遇":"yu","预":"yu","原":"yuan","员":"yuan","源":"yuan","远":"yuan","愿":"yuan","允":"yun","运":"yun","在":"zai","暂":"zan","责":"ze","择":"ze","则":"ze","增":"zeng","展":"zhan","战":"zhan","站":"zhan","照":"zhao","者":"zhe","这":"zhe","阵":"zhen","整":"zheng","正":"zheng","支":"zhi","知":"zhi","之":"zhi","织":"zhi","职":"zhi","直":"zhi","执":"zhi","值":"zhi","指":"zhi","只":"zhi","志":"zhi","致":"zhi","置":"zhi","制":"zhi","中":"zhong","钟":"zhong","终":"zhong","种":"zhong","重":"zhong","周":"zhou","主":"zhu","柱":"zhu","注":"zhu","专":"zhuan","转":"zhuan","准":"zhun","资":"zi","子":"zi","自":"zi","字":"zi","奏":"zou","组":"zu","最":"zui","做":"zuo","作":"zuo"};
-const $=s=>document.querySelector(s);
-const q=$('#q'),list=$('#list'),types=$('#types'),guide=$('#guide'),answerSwitch=$('#answers');
-const icon=s=>'<svg class="i" aria-hidden="true"><use href="#i-'+s+'"/></svg>';
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-function read(k,def){try{return JSON.parse(localStorage.getItem('bq1:'+k))??def}catch{return def}}
-function save(k,v){try{localStorage.setItem('bq1:'+k,JSON.stringify(v))}catch{}}
-let stars=new Set(read('stars',[])),type='全部',answers=true,chosen=-1,termList=[],hits=[];
-const visible=new Set(),expanded=new Set();
-const kindList=['全部','判断','单选','多选','收藏'];
-const byId=new Map(bank.map(x=>[x.id,x]));
-let toastTimer;
-function toast(s){clearTimeout(toastTimer);$('#toast').textContent=s;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2300)}
-const clean=t=>t.normalize('NFKC').toLowerCase().replace(/[^\u3400-\u9fffa-z0-9]/g,'');
-function parts(t) {
-  const val=clean(t),pys=Array.from(val,(c,i)=>c==='重'&&val[i+1]==='发'?'chong':(syllables[c]||c));
-  return {val,initial:pys.map(x=>x[0]).join(''),full:pys.join('')};
+'use strict';
+const config={"badminton":["羽毛球",2,"发球违例 高远球 双打 场地 奥运会","#d9edff","羽球"]}, db={"badminton":[{"k":"单选","id":42,"q":"羽毛球球网中央高度是（　）。","a":"1.524米","g":3,"x":"羽毛球球网中央高度是--　1.524米\n羽毛球球网中央高度是（1.524米）","z":"网高 球网高度 中间高度 球网中心 网中央 网中间 1.524m"},{"k":"判断","id":15,"q":"羽毛球重量为4.74-5.50克。","a":"正确","g":3,"x":"羽毛球重量为4.74-5.50克　正确\n羽毛球重量为4.74-5.50克。（√）","z":"球重 重量 克数 4.74克 5.5克"},{"k":"多选","id":84,"q":"羽毛球场地我们一般分为（　）。","a":"前场、中场、后场","g":3,"x":"羽毛球场地我们一般分为　前场、中场、后场\n羽毛球场地我们一般分为（前场、中场、后场）","z":"场地划分 区域"},{"k":"单选","id":52,"q":"从地面算起，网柱高（　），直径（　）。","a":"高 1.55 米，直径 4 厘米","g":3,"x":"从地面算起，网柱高--，直径--　1.55米、4厘米\n从地面算起，网柱高（1.55米），直径（4厘米）","z":"网柱高度 网柱直径 网高"},{"k":"单选","id":53,"q":"羽毛球由羽毛和球托两部分组成，应有多少根羽毛固定在球托部？","a":"16 根","g":3,"x":"羽毛球由羽毛和球托两部分组成，应有多少根羽毛固定在球托部　16根\n羽毛球由羽毛和球托两部分组成，应有16根羽毛固定在球托部。","z":"羽毛数量 几根 根数"},{"k":"判断","id":14,"q":"羽毛球长度为62-70毫米，每一个球的羽毛从球托面到羽毛尖的长度可以不一致。","a":"错误","g":3,"x":"羽毛球长度为62-70毫米，每一个球的羽毛从球托面到羽毛尖的长度可以不一致　错误\n羽毛球长度为62-70毫米，每一个球的羽毛从球托面到羽毛尖的长度可以不一致。（×）","z":"羽毛长度 一样长"},{"k":"单选","id":186,"q":"羽毛球场地是用宽（　）的白（黄）线画出的一个长（　）、单打宽（　）、双打宽（　）的长方形。","a":"线宽 40 毫米，长 13.40 米，单打宽 5.18 米，双打宽 6.10 米","g":3,"x":"羽毛球场地是用宽（）的白(黄)线画出的一个长（）单打宽（）双打宽（）的长方形.　40毫米、13.40米、 5.18米、 6.10米","z":"球场尺寸 场地长度 场地宽度 单打场地 双打场地 单打宽度 双打宽度 球场长宽 边线 线宽 画线 标准场地"},{"k":"判断","id":112,"q":"球网的两端必须与网柱系紧，它们之间可以有缺缝。","a":"错误","g":3,"x":"球网的两端必须与网柱系紧,它们之间可以有缺缝　错误","z":"球网 缝隙"},{"k":"判断","id":23,"q":"羽毛球的飞行速度取决于羽毛球的重量。","a":"正确","g":3,"x":"羽毛球的飞行速度取决于羽毛球的重量　正确\n羽毛球的飞行速度取决于羽毛球的重量。（√）","z":"球速"},{"k":"单选","id":39,"q":"依据规则，拍头长度或拍框长度不得长于（　）毫米。","a":"290 毫米","g":3,"x":"根据规则，拍头长度或拍框长度不得长于--毫米　290毫米\n依据规则，拍头长度或拍框长度不得长于（290）毫米。D","b":"D","z":"球拍长度 尺寸 拍框"},{"k":"单选","id":55,"q":"羽毛球比赛规则调整为使用固定高度发球，发球的击球点应低于距场地地面高度（　）米。","a":"1.15 米","g":3,"x":"羽毛球比赛规则调整为使用固定高度发球，固定高度为发球的击球点应低于距场地地面高度--米　1.15米\n羽毛球比赛规则调整为使用固定高度发球，固定高度为发球的击球点应低于距场地地面高度1.15米。","z":"固定发球高度 发球高度限制 发球高度 1.15m"},{"k":"判断","id":21,"q":"羽毛球发球高度都能超过1.25米。","a":"错误","g":3,"x":"羽毛球发球高度都能超过1.25米　错误\n羽毛球发球高度都能超过1.25米。（×）1.15米","t":"文档另注“1.15米”。注意题干的数值和“超过”两字。","z":"发球限定高度 1.15"},{"k":"判断","id":13,"q":"发球技术中，根据握拍不同，可分为正手发球和反手发球。","a":"正确","g":3,"x":"发球技术中，根据握拍不同，可分为正手发球和反手发球　正确\n发球技术中，根据握拍不同，可分为正手发球和反手发球。（√）"},{"k":"多选","id":85,"q":"羽毛球发球中，按照发出的球在空中飞行的弧度和落点，可以将发球分为哪几种？","a":"高远球、平高球、平快球、网前球（全选）","g":3,"x":"羽毛球发球中按照发出去的球在空中飞行的弧度和落点，可以将发球分为　高远球、平高球、平快球、网前球\n羽毛球发球中按照发出的球在空中飞行的弧度和落点，可以将发球分为？（高远、平高、平快、网前）（全选）","z":"发球种类 分类"},{"k":"多选","id":77,"q":"下列哪些球应判为发球违例？","a":"发球高度超过固定高度 1.15 米、发球时脚步移动、发球开始后挥拍不连贯","g":3,"x":"羽毛球发球中哪些球应判为发球违例　发球高度搞过固定高度1.15米、发球时脚步移动、发球开始挥拍不连贯\n下列哪些球应判为发球违例？（发球击中球托除外，其余都是）","t":"文档提示排除“发球击中球托”。表格中“搞过”按“超过”整理。","z":"发球违例 发球犯规 过高"},{"k":"判断","id":6,"q":"发球员在接发球员未做好接发球准备时开始发球是允许的。","a":"错误","g":3,"x":"发球员在接发球员未做好接发球准备开始发球是允许的　错误\n发球员在接发球员未做好接发球准备开始发球是允许的。（×）"},{"k":"判断","id":3,"q":"羽毛球比赛中，运动员一旦开始发球，发球员球拍击中或未击中球，即为发球结束。","a":"正确","g":3,"x":"羽毛球比赛中，运动员一旦发球开始，发球员球拍击中或未击中球，即为发球结束　正确\n羽毛球比赛中，运动员一旦开始发球，发球员球拍击中或未击中球，即为发球结束。（√）"},{"k":"单选","id":46,"q":"正手发高远球站位中，应该离前发球线（　），靠近（　）。","a":"离前发球线 1 米，靠近中线","g":3,"x":"正手发高远球站位中，应该离发球线--米，靠近--　1米、中线\n正手发高远球站位中，应该离前发球线（1米），靠近（中线）","z":"站位距离 前发球线距离"},{"k":"判断","id":26,"q":"正手发高远球站位没有限制，前场、中场或后场都可以。","a":"错误","g":3,"x":"正手发高远球站位没有限制，前场、中场或后场都可以　错误\n正手发高远球站位没有限制。（×）","t":"文档中的题干较短，表格补充了三种站位。","z":"高远球 站位限制"},{"k":"多选","id":73,"q":"正手发高远球动作要领大致可以分为哪几部分？","a":"全选","g":3,"x":"正手发高远球动作要领大致可以分为哪几部分？（全选）","t":"文档标为全选，未列出具体选项。","z":"动作阶段"},{"k":"判断","id":25,"q":"羽毛球比赛中，下一局开始发球方应该为上一局胜者。","a":"正确","g":3,"x":"羽毛球比赛中，下一局开始发球方应该为上一局胜者　正确\n羽毛球比赛中，下一局开始发球方应该为上一局胜者。（√）","z":"发球权 胜方"},{"k":"单选","id":30,"q":"羽毛球比赛每局的间歇时间为（　），每局比分为 11 分时的间歇时间为（　）。","a":"局间 2 分钟，局内到 11 分时 1 分钟","g":3,"x":"羽毛球比赛每局的间歇时间为--，每局中比分为11分时的间歇时间为--　2分钟、1分钟\n羽毛球比赛每局的间歇时间为（2分钟），每局比分为11分时的间歇时间为（1分钟）A","b":"A","z":"局间休息 中场休息 暂停 间隔 间隙 11分 60秒 120秒"},{"k":"单选","id":48,"q":"一场三局的比赛中，运动员共交换（　）次场区。","a":"3 次","g":3,"x":"一场三局的比赛中，运动员共交换--次场区　3次\n一场三局的比赛中，运动员共交换（3）次场区。","z":"交换场地 交换场区 换边 次数"},{"k":"多选","id":64,"q":"羽毛球比赛中正确的是（　）。","a":"单项比赛三局两胜制；21:20 继续比赛，22:20 本局结束；30:29 比赛结束，30 分一方获胜","g":3,"x":"羽毛球比赛中正确的是　单项比赛三局两胜制、比分为21:30继续比赛，22:20本局比赛结束、比分30:29比赛结束，30一方胜\n羽毛球比赛中正确的是（单项比赛三局两胜制；比分为21:20，继续比赛，22:20，结束比赛；比分30:29，比赛结束，30分一方获胜）","t":"文档写“21:20，继续比赛”，表格写“21:30继续比赛”。上方按文档显示。","z":"比分 计分规则 计分制 比赛制度 21分 21平 局数"},{"k":"多选","id":83,"q":"比赛开始前应先挑边，赢方有权选择（　）。","a":"先发球、先接发球、先选择场地","g":3,"x":"比赛开始前、应先挑边，赢方有权选择　先发球、先接发球、先选择场地\n比赛开始前、应先挑边，赢方有权选择（先发球、先接发球、先选择场地）","z":"挑边权 选边 选择权"},{"k":"多选","id":78,"q":"羽毛球比赛中哪种情况可以判为死球？","a":"球触及地面、球被动触及运动员身体、球挂在网上或停留在网顶","g":3,"x":"羽毛球比赛中哪种情况可以判为死球　球触及地面、球被动触及运动员身体、球挂网上或者停留在网顶\n羽毛球比赛中哪种情况可以判为死球？（球触及地面、球被动触及运动员身体、球挂网上或停留在网顶）","z":"死球情况"},{"k":"多选","id":63,"q":"羽毛球发球被判“违例”，下列哪种处理情况是错误的？","a":"重发球、发球方失一分并继续发球、双方都不得分","g":3,"x":"羽毛球发球被判“违例”，下列哪种处理情况是错误的　重发球、发球方失一分，继续发球、双方都不得分\n羽毛球被判“违例”，下列哪种处理情况是错误的？（重发、发球失分并继续发、双方都不得分）","t":"此题选处理错误的选项。表格的题干明确指发球违例。","z":"发球违例"},{"k":"多选","id":61,"q":"临场裁判员宣判“重发球”，哪种情况是正确的？","a":"全选","g":3,"x":"临场裁判员宣判“重发球”，哪种情况是正确的　遇不能遇见或意外情况发生，应....（全选）\n临场裁判员宣判“重发球”，哪种情况是正确的？（全选）","t":"表格仅列出部分选项，文档和表格均标为全选。","z":"重新发球 重发"},{"k":"单选","id":36,"q":"A、B 对阵 C、D 的双打比赛中，A 发球，C 接发球，比分 0:0，换发球，此时（　）发球。","a":"D 发球","g":3,"x":"A\\B、C\\D进行的双打比赛中，A发球，C接发球，比分0:0，换发球，此时--发球　B选项:D\nA\\B、C\\D进行的双打比赛中，A发球，C接发球，比分0:0，换发球，此时（D）发球。B","t":"B 是资料中的选项编号，D 是发球员的代号。","b":"B","z":"双打 发球顺序 零比零 0比0 双打发球"},{"k":"单选","id":37,"q":"A、B 对阵 C、D 的双打比赛中，A 发球，C 接发球，比分 4:6，换发球，此时比分（　），发球员为（　）。","a":"7:4，D 发球","g":3,"x":"A\\B、C\\D进行的双打比赛中，A发球，C接发球，比分为4:6，换发球，此时比分--，发球员为--　7:4、D\nA\\B、C\\D进行的双打比赛中，A发球，C接发球，比分4:6，换发球，此时比分（7:4），发球员为（D）A","t":"A 是资料中的选项编号，D 是发球员的代号。","b":"A","z":"双打 发球顺序 四比六 4比6 双打发球"},{"k":"单选","id":35,"q":"双打比赛中，发球员的顺序是（　）。","a":"首发球员 → 首接发球员的同伴 → 首发球员的同伴 → 首接发球员","g":3,"x":"双打比赛中，发球员的顺序--　首发球员、首接发球员的同伴、首发球员的同伴、首接发球员\n双打比赛中，发球员的顺序（首发球员、首接发球员的同伴、首发球员的同伴、首接发球员）B","b":"B","z":"发球次序 换发球顺序 双打轮转 双打发球 双打发球轮次"},{"k":"多选","id":82,"q":"双打比赛中执行战术的基本原则（　）。","a":"知己知彼、以我为主、随机应变","g":3,"x":"双打比赛中执行战术的基本原则　知己知彼、以我为主、随机应变\n双打比赛中执行战术的基本原则（知己知彼、以我为主、随机应变）","z":"双打战术"},{"k":"多选","id":79,"q":"双打比赛中常见的组合技术打法类型（　）。","a":"全选","g":3,"x":"双打比赛中常见的组合技术打法类型　攻弱战术...（全选）\n双打比赛中常见的组合技术打法类型（全选）","t":"表格只列出开头“攻弱战术…”。","z":"双打战术"},{"k":"判断","id":1,"q":"双打比赛中，运动员应多采用高远球。","a":"错误","g":3,"x":"双打比赛中，运动员应多采用高远球。　错误\n双打比赛中，运动员应多采用高远球。（×）","z":"双打 高球"},{"k":"判断","id":7,"q":"双打比赛中，临场裁判员可以不用宣告接发球运动员姓名或单位。","a":"错误","g":3,"x":"双打比赛中，临场裁判员可以不用宣告接发球员姓名或单位　错误\n双打比赛中，临场裁判员可以不用宣告接发球运动员姓名或单位。（×）","z":"宣报姓名"},{"k":"判断","id":173,"q":"战术中常见组合技术打法中攻弱战术多用在单打比赛中。","a":"错误","g":3,"x":"战术中常见组合技术打法中攻弱战术多用在单打比赛中　错误","z":"双打 攻弱"},{"k":"判断","id":5,"q":"在单打比赛中，一般采用比较积极的打法为拉开突击。","a":"正确","g":3,"x":"在单打比赛中，一般采用比较积极的打法为拉开突击　正确\n在单打比赛中，一般采用比较积极的打法为拉开突击。（√）"},{"k":"单选","id":29,"q":"羽毛球比赛中，对于比自己身高高很多的选手，不应多采用（　）。","a":"后场高球","g":3,"x":"羽毛球比赛中，对于比自己身高高很多的选手，不应多采用--　后场高球\n羽毛球比赛中，对于比自己身高高很多的选手，不应多采用（后场高球）B","b":"B","z":"个子高 身材高"},{"k":"多选","id":177,"q":"羽毛球比赛中，运用战术达到的目的是（　）。","a":"全选","g":3,"x":"羽毛球比赛中，运用战术达到目的是　调动对方位置...（全选）","t":"表格只列出开头“调动对方位置…”。","z":"战术目的"},{"k":"多选","id":74,"q":"羽毛球常见的正确握拍技术有？","a":"正手握拍、反手握拍","g":3,"x":"羽毛球常见的正确握拍技术有　正手握拍、反手握拍\n羽毛球常见的正确握拍技术有？（正手、反手）","z":"握拍方法"},{"k":"判断","id":8,"q":"正手握拍时，大拇指是发力指，食指是支撑指。","a":"错误","g":3,"x":"正手握拍时，大拇指是发力指，食指是支撑指。（×）","z":"正手握拍 拇指"},{"k":"单选","id":38,"q":"反手握拍技术中，发力指为（　），支撑指为（　）。","a":"发力指是大拇指，支撑指是食指","g":3,"x":"反手握拍技术中，发力指为--，支撑指--　大拇指、食指\n反手握拍技术中，发力指为（大拇指），支撑指为（食指）B","b":"B","z":"反手握拍 拇指"},{"k":"判断","id":180,"q":"羽毛球握拍技术有正手握拍法和反手握拍法。","a":"正确","g":3,"x":"羽毛球握拍技术有正手握拍法和反手握拍法　正确","z":"握拍方法"},{"k":"判断","id":27,"q":"羽毛球握拍中，可以采用拳头式握拍进行击球或发球。","a":"错误","g":3,"x":"羽毛球握拍中，可以采用拳头式握拍进行击球或发球。（×）","z":"拳式 握法"},{"k":"多选","id":72,"q":"握拍法的重点为？","a":"放松、灵活","g":3,"x":"握拍法的重点为？（放松、灵活）","z":"握拍要点"},{"k":"单选","id":51,"q":"正手击高远球的击球点位于（　）。","a":"右肩的正前上方","g":3,"x":"正手击高远球的击球点位于--　右肩的正前上方\n正手击高远球的击球点位于（右肩的正前上方）","z":"击球位置 右肩前上方"},{"k":"判断","id":12,"q":"正手击高远球的击球点在右肩的后方。","a":"错误","g":3,"x":"正手击高远球的击球点在右肩的后方　错误\n正手击高远球的击球点在右肩的后方。（×）","z":"正手击高球 击球位置"},{"k":"单选","id":41,"q":"正手击高远球时，击球瞬间主要靠（　）。","a":"手腕","g":3,"x":"正手击高球时，击球瞬间发力主要靠--　手腕\n正手击高远球时，击球瞬间主要靠（手腕）C","b":"C","z":"手腕发力"},{"k":"判断","id":16,"q":"正手击高远球时，击球瞬间主要靠手指发力。","a":"错误","g":3,"x":"正手击高球时，击球瞬间主要靠手指发力　错误\n正手击高远球时，击球瞬间主要靠手指发力。（×）","z":"高远球 手指发力"},{"k":"单选","id":45,"q":"高远球的路线轨迹又高又远，落点在对方场区（　）周围的球称之为高远球。","a":"后场","g":3,"x":"高远球的路线轨迹又高又远，落点在对方场区--周围的球称之为高远球　后场\n高远球的路线轨迹又高又远，落点在对方场区（后场）周围的球称之为高远球。","z":"高远球落点"},{"k":"多选","id":86,"q":"羽毛球击球技术中属于高手球的有（　）。","a":"高远球、吊球、杀球","g":3,"x":"羽毛球击球技术中属于高手球的有　高远球 吊球 杀球\n羽毛球击球技术中属于高手球的有（高、吊、杀）ABD","b":"ABD","z":"上手球 高手击球"},{"k":"判断","id":24,"q":"羽毛球比赛中，正手杀球技术比反手杀球技术威胁性大。","a":"正确","g":3,"x":"羽毛球比赛时，正手杀球技术比反手杀球技术威胁性大　正确\n羽毛球比赛中，正手杀球技术比反手杀球技术威胁性大。（√）"},{"k":"判断","id":22,"q":"正手吊球的练习方法可采用定点吊斜线、定点吊直线、移动中吊球等练习来体会拍面的切击球动作。","a":"正确","g":3,"x":"正手吊球的练习方法可采用定点斜线、定点吊直线、移动中吊球等练习来体会拍面的切击球动作　正确\n正手吊球练习方法可采用定点吊斜线，定点吊直线，移动中吊球等练习来体会拍面的切击球动作\n正手吊球的练习方法可采用定点吊斜线、定点吊直线、移动中吊球等练习来体会拍面的切击球动作。（√）","t":"表格第 88 行没有答案。此处依据第 6 行和文档的同题答案。","z":"练习方法"},{"k":"多选","id":71,"q":"下列属于网前击球技术的是（　）。","a":"扑球、搓球、放网前球","g":3,"x":"下列属于网前击球技术是　扑球、搓球、放网前球\n下列属于网前击球技术的是（除了高远）","t":"文档提示排除高远球。","z":"网前技术"},{"k":"判断","id":20,"q":"羽毛球网上击球的主要进攻技术有搓球、挑球和放网。","a":"错误","g":3,"x":"羽毛球网上击球的主要进攻的技术有搓球、挑球和放网　错误\n羽毛球网上击球主要进攻的技术有搓球、挑球和放网。（×）","z":"网前进攻"},{"k":"单选","id":34,"q":"扑球属于（　）技术。","a":"网前击球","g":3,"x":"扑球属于--技术　网前击球\n扑球属于（网前击球）技术。B","b":"B"},{"k":"多选","id":60,"q":"下列哪些击球技术不能使球产生旋转翻滚的效果？","a":"放网、挑球、杀球","g":3,"x":"下列哪些击球技术不能使球产生旋转翻滚的效果　放网，挑球，杀球\n下列哪些击球技术不能使球产生旋转翻滚的效果？（放网、挑球、杀球）","z":"旋转球 翻转"},{"k":"单选","id":49,"q":"下列哪种球不是后场所用？","a":"搓球","g":3,"x":"下列哪种球不是在后场所用的技术？　搓球\n下列哪种球不是后场所用？（搓球）","z":"后场技术"},{"k":"单选","id":50,"q":"下列属于中场击球技术的是（　）。","a":"接杀球","g":3,"x":"下列属于中场击球技术的是　接杀球\n下列属于中场击球技术的是（接杀球）","z":"中场技术"},{"k":"多选","id":62,"q":"下列哪种球能在头顶接球（　）。","a":"高远球、吊球、网前球","g":3,"x":"下列哪种球能在头顶接球　高远球、吊球、网前球\n下列哪种球能在头顶接球（高远、吊、网前）","z":"头顶击球"},{"k":"单选","id":57,"q":"下列哪一种不是羽毛球的基础步伐？","a":"蹦步","g":3,"x":"羽毛球基础步伐中，哪一种不是　蹦步\n羽毛球基础步伐有并步、垫步、交叉步、蹬跨步。没有蹦步。","t":"文档列出的基础步伐有并步、垫步、交叉步、蹬跨步。","z":"基本步法 基础步法 基本步伐"},{"k":"多选","id":70,"q":"羽毛球步法中常见的基本步法有（　）。","a":"全选","g":3,"x":"羽毛球步法中常见的基本步法有　并步...（全选）\n羽毛球步法中常见的基本步法有（全选）","t":"表格只列出开头“并步…”。","z":"步伐 基础步法"},{"k":"多选","id":76,"q":"下列哪些属于羽毛球专项速度练习内容（　）。","a":"听口令变速跑、快速立卧撑、跳绳","g":3,"x":"下列哪些属于羽毛球专项速度练习内容　听口令变速跑、快速立卧撑、跳绳\n下列哪些属于羽毛球专项速度练习内容（听口令变速跑，快速立卧撑、跳绳）","z":"速度训练"},{"k":"多选","id":67,"q":"一场羽毛球比赛中，裁判员的种类分别为（　）。","a":"临场裁判员、发球裁判员、司线员","g":3,"x":"一场羽毛球比赛中，裁判员的种类分别为　临床裁判员、发球裁判员、司线员\n一场羽毛球比赛中，裁判员的种类分别为（3个裁判，当然没有志愿者这一职务）（不过志愿者只要懂，是可以当裁判的）","t":"表格将“临场裁判员”写成“临床裁判员”。文档提示不选志愿者。","z":"裁判种类 裁判分类"},{"k":"多选","id":68,"q":"羽毛球比赛中临场裁判员的职责有哪些？","a":"组织运动员赛前挑边、比赛过程中报比分、与司线员保持眼神交流","g":3,"x":"羽毛球比赛中临床裁判员的职责　组织运动员赛前挑边等事宜、比赛过程中报比分、比赛过程中与司线员要有眼神上的交流\n羽毛球比赛中临床裁判员的职责（不负责发球违例，有发球裁判员）","t":"两份资料均写作“临床裁判员”。文档提示不选负责发球违例。","z":"裁判职责 临场裁判"},{"k":"多选","id":59,"q":"下列哪些属于发球裁判员的职责范围？","a":"过手、过腰、踩线","g":3,"x":"下列哪些属于发球裁判员的职责范围　过手、过腰、踩线\n下列哪些属于发球裁判员的职责范围？（过手、过腰、踩线）","z":"发球裁判职责"},{"k":"单选","id":31,"q":"比赛中司线员的任务职责为（　）。","a":"负责自己区域球的界内外","g":3,"x":"比赛中司线员的任务职责为--　负责自己区域球的界内外\n比赛中司线员的任务职责为（负责自己区域球的界内外）A","b":"A","z":"边裁 界内 界外"},{"k":"单选","id":32,"q":"比赛中运动员出现伤病，临场裁判员应该（　）。","a":"喊裁判长","g":3,"x":"比赛中运动员出现伤病，临场裁判员应该--　喊裁判长\n比赛中运动员出现伤病，临场裁判员应该（喊裁判长）B","b":"B","z":"受伤"},{"k":"判断","id":9,"q":"羽毛球比赛中，每一场比赛有5分钟的伤病处理时间。","a":"错误","g":3,"x":"羽毛球比赛中，每一场比赛有5分钟的伤病处理时间　错误\n羽毛球比赛中，每一场比赛有5分钟的伤病处理时间。（×）","z":"五分钟 受伤"},{"k":"单选","id":33,"q":"比赛中，运动员多次要求喝水、擦汗，临场裁判员应该（　）。","a":"视情况定","g":3,"x":"比赛中，运动员多次要求喝水、擦汗，临场裁判员应该--　视情况定\n比赛中，运动员多次要求喝水、擦汗，临场裁判员应该（视情况定）C","b":"C","z":"饮水"},{"k":"单选","id":47,"q":"每一场羽毛球比赛中，整个比赛的节奏、好坏都由（　）决定。","a":"临场裁判员","g":3,"x":"每一场羽毛球比赛中，整个比赛的节奏、好坏都由--决定　临场裁判员\n每一场羽毛球比赛中，整个比赛的节奏、好坏都有（临场裁判员）决定。","z":"比赛节奏"},{"k":"判断","id":10,"q":"在一场比赛中，运动员未经裁判许可，不允许离开场地。","a":"正确","g":3,"x":"在一场比赛中，运动员未经裁判许可，不允许离开场地　正确\n在一场比赛中，运动员未经裁判许可，不允许离开场地。（√）","z":"离场"},{"k":"多选","id":172,"q":"羽毛球比赛方法有（　）种。","a":"全选（资料未注明数量）","g":3,"x":"羽毛球比赛方法有--种　单循环赛...（全选）","t":"表格写作“羽毛球比赛方法有--种”，仅给出“单循环赛…（全选）”，未注明数量。","z":"比赛方式 赛制 羽毛球比赛方法有几种"},{"k":"多选","id":81,"q":"羽毛球运动中常见的运动损伤有（　）。","a":"关节损伤、肌肉拉伤","g":3,"x":"羽毛球运动中常见的运动损伤有　关节损伤、肌肉拉伤\n羽毛球运动中常见的运动损伤有（关节、肌肉）","z":"运动伤害 受伤"},{"k":"多选","id":65,"q":"羽毛球运动中，脚扭伤后不正确的处理方法有哪些？","a":"立即热敷、立即按摩、立即慢跑活动","g":3,"x":"羽毛球运动中脚扭伤后不正确的处理方法　立即热敷、立即按摩、立即慢跑活动\n羽毛球运动中脚扭伤后不正确的处理方法（只有冷敷是正确的）","t":"题干问的是不正确的处理方法。上方列出的是题库中的错误做法。","z":"扭脚 崴脚 踝关节"},{"k":"判断","id":4,"q":"羽毛球运动中，肌肉拉伤的原因之一是准备活动做的不够充分。","a":"正确","g":3,"x":"羽毛球运动中，肌肉拉伤的原因之一是准备活动做的不够充分　正确\n羽毛球运动中，肌肉拉伤的原因之一是准备活动做的不够充分。（√）","z":"热身"},{"k":"多选","id":69,"q":"羽毛球常见运动损伤的防范措施有（　）。","a":"全选","g":3,"x":"羽毛球常见运动损伤的防范措施有　根据自身训练水平...（全选）\n羽毛球常见运动损伤的防范措施有（全选）","t":"表格只列出开头“根据自身训练水平…”。","z":"预防 避免受伤"},{"k":"单选","id":40,"q":"被大家普遍认可的现代羽毛球运动诞生在（　）。","a":"英国","g":3,"x":"被大家普遍认可的现代羽毛球运动诞生在　英国\n被大家普遍认可的现代羽毛球运动诞生在（英国）A","b":"A","z":"起源 发源地 发明 国家"},{"k":"多选","id":80,"q":"羽毛球规则演进主要分为哪几个阶段？","a":"全选","g":3,"x":"羽毛球规则演进主要分为哪几个阶段　诞生阶段....（全选）\n羽毛球规则演进主要分为哪几个阶段？（全选）","t":"表格只列出开头“诞生阶段…”。","z":"规则发展"},{"k":"判断","id":2,"q":"羽毛球比赛在1988年汉城奥运会上，羽毛球被列为表演赛，在1992年的巴塞罗那奥运会最终设立羽毛球为正式比赛项目。","a":"正确","g":3,"x":"羽毛球比赛在1988年汉城奥运会上，羽毛球被列为表演赛，在1992年的巴塞罗那奥运会最终设立羽毛球为正式比赛项目　正确\n羽毛球比赛在1988年汉城奥运会上，羽毛球被列为表演赛，在1992年的巴塞罗那奥运会最终设立羽毛球为正式比赛项目。（√）","z":"汉城 巴塞罗那 正式项目"},{"k":"单选","id":44,"q":"羽毛球混双项目被列为奥运会比赛正式项目在哪一年？","a":"1996年","g":3,"x":"羽毛球混双项目被列为奥运会比赛正式项目在哪一年　1996年\n羽毛球混双项目被列为奥运会比赛正式项目在哪一年？（1996年）","z":"混合双打 亚特兰大"},{"k":"判断","id":18,"q":"羽毛球混双项目被列为奥运会比赛正式项目是悉尼奥运会。","a":"错误","g":3,"x":"羽毛球混双项目被列为奥运会比赛正式项目是悉尼奥运会　错误\n羽毛球混双项目被列为奥运会比赛正式项目是悉尼奥运会。（×）","z":"混合双打 悉尼"},{"k":"单选","id":56,"q":"中国第一枚羽毛球奥运会金牌为（　）。","a":"女双","g":3,"x":"中国第一枚羽毛球奥运会金牌为　女双\n中国第一枚羽毛球奥运会金牌为（女双）（1996年的亚特兰大奥运会增加了混双项目，自此羽毛球比赛的五个单项被固定下来。同时本届奥运会中国队也实现了金牌的突破——女双黄金组合葛菲/顾俊获得了中国历史上的第一枚羽毛球奥运金牌。）","t":"文档注明为 1996 年亚特兰大奥运会，葛菲、顾俊获得女双金牌。","z":"首金 第一块 奥运金牌"},{"k":"单选","id":54,"q":"中国羽毛球队在哪一年奥运会上包揽 5 个单项的 5 枚金牌？","a":"2012 年","g":3,"x":"中国羽毛球队在哪一年奥运会上包揽5个单项的5枚金牌　2012年\n中国羽毛球队2012年在奥运会上包揽5个单项的5枚金牌。","z":"奥运金牌 五枚 伦敦"},{"k":"判断","id":19,"q":"北京奥运会羽毛球比赛中，中国队获得金牌数为 5 枚。","a":"错误","g":3,"x":"北京奥运会羽毛球比赛中，中国队获金牌数5枚　错误\n北京奥运会羽毛球比赛中，中国队获得金牌数为5枚。（×）2012年","t":"文档另注“2012年”。注意区分北京奥运会与 2012 年奥运会。","z":"金牌数 五枚"},{"k":"多选","id":66,"q":"下列属于羽毛球比赛“三大杯”的比赛为（　）。","a":"尤伯杯、汤姆斯杯、苏迪曼杯","g":3,"x":"下列属于羽毛球比赛“三大杯”的比赛为　尤伯杯、汤姆斯杯、苏迪曼杯\n下列属于羽毛球比赛“三大杯”的比赛为（反正不是世界杯）","t":"文档提示排除世界杯。","z":"三大赛事 三大团体赛 三大杯赛"},{"k":"判断","id":11,"q":"汤姆斯杯是男子单打比赛，尤伯杯是女子单打比赛，苏迪曼杯是混双比赛。","a":"错误","g":3,"x":"汤姆斯杯是男子单打比赛，尤伯杯是女子单打比赛，苏迪曼杯是混双比赛　错误\n汤姆斯杯是男子单打比赛，尤伯杯是女子单打比赛，苏迪曼杯是混双比赛。（×）","z":"男子女子单打 三大杯"},{"k":"多选","id":75,"q":"羽毛球运动重要赛事中属于团体赛事的有（　）。","a":"汤姆斯杯、尤伯杯、苏迪曼杯","g":3,"x":"羽毛球运动重要赛事中属于团体赛事的有　汤姆斯杯、尤伯杯、苏迪曼杯\n羽毛球运动重要赛事中属于团体赛事的有（除了世锦赛）","t":"文档提示排除世锦赛。","z":"团体赛 三大杯"},{"k":"单选","id":43,"q":"世界女子羽毛球团体锦标赛又称为（　）。","a":"尤伯杯羽毛球赛","g":3,"x":"世界女子羽毛球团体锦标赛又称为--　尤伯杯羽毛球赛\n世界女子羽毛球团体锦标赛又称为（尤伯杯羽毛球赛）","z":"尤杯 女团"},{"k":"判断","id":17,"q":"汤姆斯杯羽毛球赛1948年创办，每三年举办一次。","a":"错误","g":3,"x":"汤姆斯杯羽毛球赛1948年创办，每三年举办一次　错误\n汤姆斯杯羽毛球赛1948年创办，每三年举办一次。（×）","z":"汤杯 周期"}]}, syllables={"按":"an","案":"an","奥":"ao","巴":"ba","白":"bai","般":"ban","伴":"ban","办":"ban","包":"bao","保":"bao","报":"bao","杯":"bei","北":"bei","备":"bei","被":"bei","本":"ben","蹦":"beng","比":"bi","彼":"bi","必":"bi","避":"bi","边":"bian","编":"bian","变":"bian","遍":"bian","标":"biao","表":"biao","别":"bie","病":"bing","并":"bing","伯":"bo","补":"bu","不":"bu","步":"bu","部":"bu","擦":"ca","裁":"cai","材":"cai","踩":"cai","采":"cai","叉":"cha","产":"chan","场":"chang","常":"chang","长":"chang","超":"chao","撑":"cheng","称":"cheng","城":"cheng","成":"cheng","程":"cheng","持":"chi","尺":"chi","充":"chong","出":"chu","除":"chu","础":"chu","触":"chu","处":"chu","床":"chuang","创":"chuang","此":"ci","次":"ci","从":"cong","寸":"cun","搓":"cuo","措":"cuo","错":"cuo","达":"da","答":"da","打":"da","大":"da","代":"dai","单":"dan","旦":"dan","诞":"dan","当":"dang","档":"dang","到":"dao","得":"de","的":"de","蹬":"deng","等":"deng","低":"di","迪":"di","地":"di","第":"di","点":"dian","垫":"dian","吊":"diao","调":"tiao","顶":"ding","定":"ding","懂":"dong","动":"dong","都":"dou","度":"du","端":"duan","短":"duan","段":"duan","断":"duan","队":"dui","对":"dui","敦":"dun","多":"duo","发":"fa","伐":"fa","法":"fa","翻":"fan","反":"fan","范":"fan","犯":"fan","方":"fang","防":"fang","放":"fang","菲":"fei","飞":"fei","分":"fen","份":"fen","缝":"feng","敷":"fu","负":"fu","该":"gai","干":"gan","高":"gao","搞":"gao","告":"gao","葛":"ge","格":"ge","隔":"ge","个":"ge","给":"gei","根":"gen","攻":"gong","共":"gong","够":"gou","顾":"gu","固":"gu","挂":"gua","关":"guan","贯":"guan","规":"gui","轨":"gui","滚":"gun","国":"guo","果":"guo","过":"guo","害":"hai","喊":"han","汗":"han","汉":"han","毫":"hao","好":"hao","号":"hao","喝":"he","和":"he","合":"he","很":"hen","后":"hou","弧":"hu","画":"hua","划":"hua","坏":"huai","踝":"huai","环":"huan","换":"huan","黄":"huang","挥":"hui","会":"hui","混":"hun","活":"huo","获":"huo","或":"huo","击":"ji","基":"ji","机":"ji","积":"ji","肌":"ji","迹":"ji","极":"ji","及":"ji","即":"ji","几":"ji","己":"ji","技":"ji","计":"ji","继":"ji","家":"jia","加":"jia","尖":"jian","间":"jian","肩":"jian","见":"jian","将":"jiang","交":"jiao","脚":"jiao","较":"jiao","接":"jie","阶":"jie","节":"jie","结":"jie","界":"jie","届":"jie","金":"jin","紧":"jin","锦":"jin","仅":"jin","进":"jin","近":"jin","京":"jing","经":"jing","径":"jing","局":"ju","举":"ju","据":"ju","具":"ju","距":"ju","决":"jue","均":"jun","俊":"jun","开":"kai","靠":"kao","可":"ke","克":"ke","空":"kong","口":"kou","库":"ku","跨":"kua","块":"kuai","快":"kuai","宽":"kuan","框":"kuang","况":"kuang","拉":"la","来":"lai","兰":"lan","揽":"lan","类":"lei","冷":"leng","厘":"li","离":"li","理":"li","历":"li","例":"li","立":"li","力":"li","连":"lian","练":"lian","两":"liang","量":"liang","了":"le","料":"liao","列":"lie","临":"lin","零":"ling","灵":"ling","领":"ling","另":"ling","令":"ling","留":"liu","流":"liu","六":"liu","路":"lu","轮":"lun","伦":"lun","罗":"luo","落":"luo","曼":"man","慢":"man","毛":"mao","枚":"mei","没":"mei","每":"mei","们":"men","米":"mi","免":"mian","面":"mian","秒":"miao","明":"ming","名":"ming","摩":"mo","拇":"mu","姆":"mu","目":"mu","哪":"na","那":"na","男":"nan","内":"nei","能":"neng","尼":"ni","年":"nian","扭":"niu","女":"nv","拍":"pai","排":"pai","牌":"pai","判":"pan","跑":"pao","平":"ping","破":"po","扑":"pu","普":"pu","期":"qi","其":"qi","起":"qi","前":"qian","切":"qie","情":"qing","球":"qiu","求":"qiu","区":"qu","取":"qu","去":"qu","权":"quan","全":"quan","拳":"quan","缺":"que","确":"que","然":"ran","热":"re","任":"ren","认":"ren","容":"rong","肉":"rou","弱":"ruo","塞":"sai","赛":"sai","三":"san","杀":"sha","伤":"shang","上":"shang","少":"shao","设":"she","身":"shen","神":"shen","生":"sheng","绳":"sheng","胜":"sheng","失":"shi","施":"shi","时":"shi","食":"shi","实":"shi","史":"shi","使":"shi","始":"shi","式":"shi","示":"shi","世":"shi","事":"shi","是":"shi","视":"shi","手":"shou","首":"shou","受":"shou","属":"shu","术":"shu","束":"shu","数":"shu","双":"shuang","水":"shui","瞬":"shun","顺":"shun","斯":"si","司":"si","死":"si","四":"si","松":"song","苏":"su","速":"su","算":"suan","随":"sui","损":"sun","所":"suo","它":"ta","汤":"tang","特":"te","提":"ti","题":"ti","体":"ti","挑":"tiao","跳":"tiao","听":"ting","停":"ting","同":"tong","头":"tou","突":"tu","团":"tuan","托":"tuo","外":"wai","崴":"wai","腕":"wan","网":"wang","威":"wei","违":"wei","围":"wei","为":"wei","未":"wei","位":"wei","文":"wen","问":"wen","我":"wo","卧":"wo","握":"wo","五":"wu","务":"wu","误":"wu","息":"xi","悉":"xi","习":"xi","系":"xi","隙":"xi","下":"xia","先":"xian","显":"xian","现":"xian","限":"xian","线":"xian","项":"xiang","效":"xiao","些":"xie","歇":"xie","斜":"xie","胁":"xie","写":"xie","新":"xin","心":"xin","型":"xing","形":"xing","行":"xing","性":"xing","姓":"xing","休":"xiu","须":"xu","许":"xu","序":"xu","续":"xu","宣":"xuan","旋":"xuan","选":"xuan","循":"xun","训":"xun","亚":"ya","眼":"yan","演":"yan","央":"yang","样":"yang","腰":"yao","要":"yao","也":"ye","一":"yi","依":"yi","移":"yi","宜":"yi","以":"yi","意":"yi","因":"yin","饮":"yin","英":"ying","应":"ying","赢":"ying","用":"yong","尤":"you","由":"you","有":"you","右":"you","又":"you","于":"yu","余":"yu","与":"yu","羽":"yu","域":"yu","遇":"yu","预":"yu","原":"yuan","员":"yuan","源":"yuan","远":"yuan","愿":"yuan","允":"yun","运":"yun","在":"zai","暂":"zan","责":"ze","择":"ze","则":"ze","增":"zeng","展":"zhan","战":"zhan","站":"zhan","照":"zhao","者":"zhe","这":"zhe","阵":"zhen","整":"zheng","正":"zheng","支":"zhi","知":"zhi","之":"zhi","织":"zhi","职":"zhi","直":"zhi","执":"zhi","值":"zhi","指":"zhi","只":"zhi","志":"zhi","致":"zhi","置":"zhi","制":"zhi","中":"zhong","钟":"zhong","终":"zhong","种":"zhong","重":"zhong","周":"zhou","主":"zhu","柱":"zhu","注":"zhu","专":"zhuan","转":"zhuan","准":"zhun","资":"zi","子":"zi","自":"zi","字":"zi","奏":"zou","组":"zu","最":"zui","做":"zuo","作":"zuo"}, art={"badminton":"\u003csvg class=\"sport\" viewBox=\"0 0 96 88\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\u003cg stroke=\"#142955\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg transform=\"rotate(33 48 44)\">\u003cpath d=\"M39 62L20 14Q20 7 29 9L34 12Q39 3 47 10Q54 3 61 11Q73 5 76 14L57 62Z\" fill=\"#fffdf3\" />\u003cpath d=\"M34 12L43 58L47 10L52 58L61 11 M25 27Q48 23 71 27 M29 35Q48 32 67 35 M33 44H63\" fill=\"none\" />\u003cpath d=\"M36 55H60V63H36Z\" fill=\"#5986fb\" />\u003cpath d=\"M36 63H60V68A12 12 0 0 1 36 68Z\" fill=\"#fffdf3\" />\u003cpath d=\"M38 70Q48 74 58 70\" fill=\"#ff783c\" />\u003c/g>\u003c/g>\u003c/svg>"}, labels=["","基本运动技能与体质健康","排球-3","排球","乒乓球-2","跆拳道","网球两版对照","网球","武术","武术题库-2","中国式摔跤","健美操","游泳","篮球初稿","橄榄球","足球","体育基础理论","体育基础理论考试答案-3","体育基础理论考试答案-4","体育基础理论考试题库","体育基础理论考试题库-2","体育基础理论考试题库"];
+const solo=true;
+const $=q=>document.querySelector(q), by=id=>document.getElementById(id)
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={search:'M17 17l5 5M19 10.5a8.5 8.5 0 1 0-17 0a8.5 8.5 0 1 0 17 0',star:'M12 2l3 6.3 7 1-5 4.9 1.2 7L12 18l-6.2 3.2L7 14.2l-5-4.9 7-1Z',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',left:'M15 6l-6 6 6 6',up:'M5 11l7-7 7 7 M12 4v16',x:'M6 6l12 12M18 6L6 18',history:'M3 4v6h6 M3.5 10a9 9 0 1 1 1.8 8 M12 7v6l3 2',help:'M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0M9 9a3 3 0 1 1 4.4 2.6Q12 12.5 12 14M12 17h.01',reset:'M3 4v6h6 M3.5 10a9 9 0 1 1 1.8 8',play:'M6 4l13 8-13 8z',pause:'M6 5h3v14H6zM15 5h3v14h-3z'}
+const icon=k=>'<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+const q=by('q'),filter=by('filter'),list=by('list'),dialog=by('dialog'),modal=by('modal')
+const ids=Object.keys(config), cats=['全部','基础课程','球类','其他专项']
+let sub='',cat=0,type='全部',expanded=new Set(),shown=new Set(),stars=new Set(),all=[],hits=[],words=[],kinds=[],answers=true,chosen=-1,limit=40,typing=false
+let toastToken,historyToken,savedTarget='',pending=null,confirmClear=false,currentModal=''
+const idx=new Map(),fine=matchMedia('(pointer:fine)'),memory={}
+function toast(t){clearTimeout(toastToken);by('toast').textContent=t;by('toast').hidden=false;toastToken=setTimeout(()=>by('toast').hidden=true,2200)}
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return memory[k]??f}}
+function write(k,v){memory[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{if(!memory.warn){toast('浏览器未开放存储，本次记录仅在当前页面保留');memory.warn=true}}}
+function storeKey(s,t){return (s==='badminton'?'bq1:':'pe1:'+s+':')+t}
+function records(s){const r=read(storeKey(s,'history'),[]);return Array.isArray(r)?r.filter(x=>x&&typeof x.q==='string'&&typeof x.time==='number').slice(0,30):[]}
+function saveHistory(){
+ clearTimeout(historyToken)
+ if(!pending)return
+ const {s,v}=pending;pending=null
+ if(!s||!v||!clean(v)||savedTarget===s+':'+v)return
+ const a=records(s).filter(x=>x.q.toLowerCase()!==v.toLowerCase())
+ a.unshift({q:v,time:Date.now()});write(storeKey(s,'history'),a.slice(0,30));savedTarget=s+':'+v
 }
-for(const item of bank){
-  const rawQ=item.x.map(r=>r[1]);
-  if(item.w)rawQ.push(item.w[1].replace(/[A-D]+$/,'').replace(/（[^）]*）/g,''));
-  item.index=[
-    [item.q,100], ...rawQ.map(x=>[x,94]),[item.a,72],
-    ...item.x.filter(r=>r[2]).map(r=>[r[2],67]),
-    ...(item.w?[[item.w[1],65]]:[]),
-    ...(item.tags||'').split(' ').map(x=>[x,58]),
-    [item.kind+'题',50]
-  ].filter(([s])=>s).map(([s,wt])=>({...parts(s),wt,s}));
+function queueHistory(now=false){
+ clearTimeout(historyToken)
+ if(!sub||typing)return
+ const val=q.value.trim()
+ pending=val?{s:sub,v:val}:null
+ if(!val)savedTarget=''
+ if(now)saveHistory();else historyToken=setTimeout(saveHistory,850)
 }
-function parse(raw) {
-  const str=raw.normalize('NFKC').trim().toLowerCase().replace(/ü/g,'v').replace(/^\s*(?:第\s*\d+\s*题[、:.\s]*|\d+\s*[、.)](?!\d))\s*/,'').replace(/^(?:【|\[|\()?(?:判断|单选|多选)题(?:】|\]|\)|[:、])\s*/,'');
-  return [...new Set(str.split(/[\s,，、。;；?？!！]+/g).map(clean).filter(Boolean))];
+function showDialog(k,t){
+ currentModal=k;$('.modalHead h2').textContent=t
+ if(!dialog.open)dialog.showModal()
 }
-function fieldScore(f,t){
-  if(f.val.includes(t))return f.wt+(f.val===t?18:f.val.startsWith(t)?5:0);
-  if(t.length>=2&&/[a-z]/.test(t)){
-    if(f.initial.includes(t))return f.wt-9;
-    if(t.length>2&&f.full.includes(t))return f.wt-13;
+function historyView(){
+ saveHistory()
+ const scopes=sub?[sub]:ids
+ const rows=scopes.flatMap(s=>records(s).map(x=>({...x,s}))).sort((a,b)=>b.time-a.time)
+ showDialog('history',sub?config[sub][0]+' · 查询历史':'查询历史')
+ modal.innerHTML='<div class="actions"><span>'+(sub?'本科最近 30 条':'按查询时间排列')+' · 仅本机保存</span>'+(rows.length?'<button id="removeAll">'+(confirmClear?'确认清空':sub?'清空本科':'清空全部')+'</button>':'')+'</div>'+
+ (rows.map((x,i)=>'<div class="record"><button class="again" data-replay="'+i+'">'+icon('history')+'<span>'+esc(x.q)+'</span><small>'+(sub?new Date(x.time).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):config[x.s][0])+'</small></button><button class="drop" aria-label="删除这条记录" data-del="'+i+'">'+icon('x')+'</button></div>').join('')||'<div class="empty"><h3>暂无查询历史</h3><p>进入科目查题后，关键词会自动保存在这里。</p></div>')
+ modal.onclick=e=>{
+  const t=e.target.closest('button');if(!t)return
+  if(t.id==='removeAll'){
+   if(!confirmClear){confirmClear=true;historyView();return}
+   for(const s of scopes)write(storeKey(s,'history'),[])
+   confirmClear=false;historyView();return
   }
-  return 0;
-}
-function similar(f,t){
-  if(t.length<3||/[\da-z]/.test(t))return 0;
-  let n=0;
-  for(let i=0;i<t.length-1;i++)if(f.val.includes(t.slice(i,i+2)))n++;
-  const ratio=n/(t.length-1);
-  if(ratio<.46)return 0;
-  let a=0;
-  for(const c of t)if(f.val.includes(c))a++;
-  return a>=Math.ceil(t.length*2/3)?ratio*f.wt*.43:0;
-}
-function find(raw,approx=false){
-  const ts=parse(raw);
-  const joined=ts.join('');
-  if(!ts.length)return bank.map(b=>({b,score:0}));
-  const output=[];
-  for(const b of bank){
-    let score=0,ok=true;
-    for(const t of ts){
-      let best=0;
-      for(const f of b.index)best=Math.max(best,fieldScore(f,t));
-      if(!best&&approx)for(const f of b.index)best=Math.max(best,similar(f,t));
-      if(!best){ok=false;break}
-      score+=best;
-    }
-    if(!ok)continue;
-    if(b.index.some(f=>f.wt>=94&&f.val===joined))score+=100;
-    else if(ts.length>1&&b.index.some(f=>f.wt>=94&&f.val.includes(joined)))score+=35;
-    output.push({b,score});
+  if(t.dataset.del!==undefined){
+   const r=rows[+t.dataset.del];write(storeKey(r.s,'history'),records(r.s).filter(x=>x.q!==r.q))
+   confirmClear=false;historyView();return
   }
-  output.sort((a,b)=>b.score-a.score);
-  return approx?output.filter(x=>x.score>=output[0].score*.8).slice(0,8):output;
+  const r=rows[+t.dataset.replay];if(!r)return
+  dialog.close()
+  if(r.s!==sub){history.pushState(null,'','#'+r.s);route()}
+  search(r.q,true)
+ }
+}
+by('recent').onclick=()=>{confirmClear=false;historyView()}
+by('close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
+by('help').onclick=()=>{
+ showDialog('help','使用说明');modal.onclick=null
+ modal.innerHTML='<section class="helptext"><h3>选科后再查题</h3><p>进入一门科目，可搜索题干、选项、答案或拼音。用空格组合关键词，例如「双打 发球」。输入 qwzy 可以匹配「球网中央」。点击题干可展开原题信息和选项。</p><h3>查询历史和收藏</h3><p>停顿片刻或按回车会自动保存，每科保留最近 30 条。在首页查看所有科目的记录，在科目内只看本科。点击星标即可收藏。记录仅存在当前设备和浏览器，清除网站数据后会丢失。</p><h3>对照资料</h3><p>优先采用资料标出的标准答案。标为「作答记录」的内容来自原答卷，未经独立核验。遇到不同版本请核对选项文字和提示。题库仅供课程复习。</p><h3>键盘与计时</h3><p>按 / 聚焦搜索，Esc 清空，↑ ↓ 定位题目，回车选中搜索词。20 分钟倒计时可暂停或重置，切换科目不会中断。</p></section>'
+}
+const clean=s=>String(s).normalize('NFKC').toLowerCase().replace(/ü/g,'v').replace(/[^a-z0-9\u3400-\u9fff]/g,'')
+function parts(s){
+ const val=clean(s),a=Array.from(val,(c,i)=>({'重新':'chong','重复':'chong','重发':'chong','角色':'jue','调动':'diao','音乐':'yin','长大':'zhang','长高':'zhang','发球':'fa','行为':'xing','单打':'dan','单选':'dan','转体':'zhuan'}[val.slice(i,i+2)]|| (c==='乐'&&val[i-1]==='音'?'yue':syllables[c]||c)))
+ return [val,a.map(z=>z[0]).join(''),a.join('')]
+}
+function tileGrid(){
+ const t=clean(filter.value)
+ by('categories').innerHTML=cats.map((x,i)=>'<button data-cat="'+i+'" aria-pressed="'+(i===cat)+'">'+x+'</button>').join('')
+ const chosen=ids.filter(s=>(!cat||cat===config[s][1])&&parts(config[s][0]+' '+config[s][4]+' '+s).some(b=>b.includes(t)))
+ by('grid').innerHTML=chosen.map(s=>{
+  const [name,group,,color]=config[s]
+  return '<a class="tile '+(group===1&&!cat&&!t?'wide':'')+'" data-sub="'+s+'" href="#'+s+'"><span class="badge" style="--color:'+color+'">'+art[s]+'</span><span><strong>'+name+'</strong><small>'+db[s].length+' 道题</small></span>'+icon('right')+'</a>'
+ }).join('')||'<div class="empty"><h3>没有找到这个科目</h3><p>试试科目简称，或查看全部科目。</p><button id="resetCat">显示全部</button></div>'
+}
+by('categories').onclick=e=>{const b=e.target.closest('button');if(b){cat=+b.dataset.cat;filter.value='';tileGrid()}}
+by('grid').onclick=e=>{if(e.target.id==='resetCat'){cat=0;filter.value='';tileGrid()}}
+filter.oninput=tileGrid
+function terms(s){
+ const val=s.normalize('NFKC').toLowerCase().replace(/^\s*(?:第\d+题|\d+\s*[、.)](?!\d))\s*/,'').replace(/^[【[(]?(?:判断|单选|多选|填空|问答)题[】\]):、]?\s*/,'')
+ return [...new Set(val.split(/[\s,、。;?!，？！]+/g).map(clean).filter(Boolean))]
+}
+function fields(e){
+ if(!idx.has(e))idx.set(e,[[e.q,110],[e.a,78],...(e.x||'').split('\n').map(x=>[x,70]),...(e.z||'').split(' ').map(x=>[x,65]),...[...Object.values(e.o||{})].map(x=>[x,67]),[e.k+'题',48]].filter(v=>v[0]).map(([s,w])=>[...parts(s),w,s]))
+ return idx.get(e)
+}
+function score(f,v,approx){
+ if(f[0].includes(v))return f[3]+(f[0]===v?24:f[0].startsWith(v)?5:0)
+ if(v.length>1&&/[a-z]/.test(v)){
+  if(f[1].includes(v))return f[3]-10
+  if(v.length>2&&f[2].includes(v))return f[3]-13
+ }
+ if(!approx||v.length<3||/[0-9a-z]/.test(v))return 0
+ let n=0
+ for(let i=1;i<v.length;i++)if(f[0].includes(v.slice(i-1,i+1)))n++
+ return n/(v.length-1)>=.48&&Array.from(v).filter(c=>f[0].includes(c)).length>=v.length*.67?n*f[3]/(v.length-1)*.43:0
+}
+function find(approx){
+ if(!words.length)return db[sub]
+ const out=[],joint=words.join('')
+ for(const e of db[sub]){
+  let n=0
+  for(const t of words){
+   let best=0
+   for(const f of fields(e))best=Math.max(best,score(f,t,approx))
+   if(!best){n=0;break}
+   n+=best
+  }
+  if(n)out.push([e,n+(fields(e)[0][0]===joint?220:fields(e)[0][0].includes(joint)?20:0)])
+ }
+ out.sort((a,b)=>b[1]-a[1])
+ return (approx?out.filter(x=>x[1]>=out[0][1]*.8).slice(0,10):out).map(x=>x[0])
 }
 function highlight(s){
-  if(!termList.length)return esc(s);
-  const src=Array.from(s),marks=new Set(),val=parts(s);
-  const offsets=src.map((c,i)=>clean(c)?i:-1).filter(i=>i>=0);
-  function markLine(line,t){
-    let i=line.indexOf(t);
-    while(i>=0){
-      for(let k=i;k<i+t.length;k++)marks.add(offsets[k]);
-      i=line.indexOf(t,i+t.length);
-    }
-  }
-  for(const t of termList){
-    markLine(val.val,t);
-    if(/[a-z]/.test(t)&&t.length>=2)markLine(val.initial,t);
-  }
-  return src.map((c,i)=>(marks.has(i)&&!marks.has(i-1)?'<mark>':'')+esc(c)+(marks.has(i)&&!marks.has(i+1)?'</mark>':'')).join('');
-}
-function sourceText(b) {
-  return (b.note&&![64,65,36,37,172].includes(b.id)?'<aside>'+esc(b.note)+'</aside>':'')+
-    (b.w?'<p><strong>Word 第 '+b.w[0]+' 段</strong>'+highlight(b.w[1])+'</p>':'')+
-    b.x.map(([i,s,a])=>'<p><strong>Excel 第 '+i+' 行</strong>'+highlight(s)+'　'+(a?highlight(a):'（未给出答案）')+'</p>').join('');
-}
-function answerText(b) {
-  const tf=b.kind==='判断',bad=b.a==='错误';
-  const detail=b.id===64||b.id===65||b.id===172?'<div class="warning">'+icon('flag')+esc(b.note)+'</div>':'';
-  const letter=b.letter?'<small>原选项 '+b.letter+'</small>':'';
-  const extra=b.a==='全选'?'<small>资料未列全选项</small>':'';
-  return '<div class="ans'+(bad?' bad':'')+'">'+(tf?icon(bad?'x':'ok'):'<span class="label">答案</span>')+
-    '<span class="answer-text">'+highlight(b.a)+'</span>'+letter+extra+'</div>'+detail;
-}
-function card(b){
-  const seen=answers||visible.has(b.id)||expanded.has(b.id),open=expanded.has(b.id),fav=stars.has(b.id);
-  const variant=b.kind==='判断'?'judge':b.kind==='多选'?'multi':'single';
-  const tag='<span class="tag '+variant+'">'+b.kind+'题</span>';
-  let clue='';
-  if(termList.length&&seen){
-    const main=[parts(b.q),parts(b.a)];
-    const missing=termList.filter(t=>!main.some(f=>fieldScore({...f,wt:100},t)));
-    if(missing.length&&!open){
-      const alt=b.index.find(f=>f.wt>=65&&f.wt<100&&missing.some(t=>fieldScore(f,t)));
-      if(alt)clue='<div class="excerpt">资料原文　'+highlight(alt.s)+'</div>';
-    }
-  }
-  return '<article class="card" data-id="'+b.id+'"><div class="qhead" data-act="open">'+tag+'<h2 class="question">'+highlight(b.q)+'</h2></div>'+
-   '<div class="row-tools"><button class="icon-btn star" data-act="star" aria-pressed="'+fav+'" aria-label="'+(fav?'取消收藏':'收藏此题')+'" title="'+(fav?'取消收藏':'收藏此题')+'">'+icon('star')+'</button>'+
-   '<button class="icon-btn more" data-act="open" aria-expanded="'+open+'" aria-label="'+(open?'收起原题':'查看原题及答案')+'" title="'+(open?'收起原题':'查看原题及答案')+'">'+icon('more')+'</button></div>'+
-   (seen?answerText(b):'<div class="ans"><button class="reveal" data-act="show">查看答案</button></div>')+clue+
-   (open?'<div class="sources">'+sourceText(b)+'</div>':'')+'</article>';
-}
-function inType(b,t){return t==='全部'||b.kind===t||t==='收藏'&&stars.has(b.id)}
-function tabs(all){
-  types.innerHTML=kindList.map(t=>{
-    const count=all.filter(r=>inType(r.b,t)).length;
-    return '<button data-type="'+t+'" aria-pressed="'+(type===t)+'" aria-label="'+t+' '+count+' 题">'+(t==='收藏'?icon('star'):'')+t+
-      (t!=='全部'&&t!=='收藏'?'<span class="suffix">题</span>':'')+'<small>'+count+'</small></button>'
-  }).join('');
-}
-let allResults=[];
-function render(){
-  const raw=q.value.trim();
-  termList=parse(raw);
-  chosen=-1;
-  $('#slash').hidden=!!q.value;$('#clear').hidden=!q.value;
-  allResults=find(raw);
-  let approx=false;
-  if(!allResults.length&&termList.length){allResults=find(raw,true);approx=!!allResults.length}
-  hits=allResults.map(r=>r.b).filter(b=>inType(b,type));
-  if(!termList.length&&type==='收藏'){const ids=[...stars].reverse();hits.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id))}
-  tabs(allResults);
-  const count=$('#count');
-  count.innerHTML=raw?(approx?'未完全匹配，以下 '+hits.length+' 道相似题请核对题干':'找到 '+hits.length+' 道题')+(type!=='全部'?'<button data-act="all">查全部题型</button>':''):(type==='收藏'?'已收藏 '+hits.length+' 道题':'');
-  if(hits.length){list.innerHTML=hits.map(card).join('');return}
-  const empty=type==='收藏'&&!stars.size;
-  const filtered=type!=='全部'&&allResults.length>0;
-  list.innerHTML='<div class="blank">'+icon(empty?'star':'search')+'<h2>'+(empty?'还没有收藏的题目':'没有匹配的题目')+'</h2><p>'+
-   (empty?'点题目右侧的星号，方便下次复习。':filtered?'其他题型或未收藏的题目中有匹配结果。':'试试短一点的关键词，或用空格分开两个词。')+
-   '</p><button data-act="'+(filtered?'all':'clear')+'">'+(filtered?'查看全部题目':'清空搜索')+'</button></div>';
-}
-function restart(){expanded.clear();visible.clear();render();window.scrollTo(0,0);pin()}
-function focusInput(select=false){q.focus({preventScroll:true});if(select)q.select()}
-function searchFor(s,resetType=true){
-  q.value=s;if(resetType)type='全部';restart();
-  if(matchMedia('(pointer:fine)').matches||!s)focusInput(!!s);
-}
-function toggleSet(set,key){if(!set.delete(key))set.add(key)}
-list.addEventListener('click',e=>{
-  const button=e.target.closest('[data-act]');if(!button)return;
-  const action=button.dataset.act;
-  if(action==='all'){type='全部';restart();return}
-  if(action==='clear'){searchFor('');return}
-  if(action==='open'&&window.getSelection()?.toString()&&button.classList.contains('qhead'))return;
-  const a=button.closest('article'),id=+a.dataset.id;
-  if(action==='star'){
-    toggleSet(stars,id);save('stars',[...stars]);
-    if(type==='收藏'){render();return}
-    tabs(allResults);
-  }
-  if(action==='show')visible.add(id);
-  if(action==='open')toggleSet(expanded,id);
-  const pos=Array.from(list.children).indexOf(a);
-  a.outerHTML=card(byId.get(id));
-  if(chosen===pos)list.children[pos].classList.add('chosen');
-  if(e.detail===0)list.children[pos].querySelector(action==='star'?'.star':'.more')?.focus({preventScroll:true});
-});
-$('#count').onclick=e=>{if(e.target.closest('button')){type='全部';restart()}};
-types.onclick=e=>{
-  const button=e.target.closest('button');if(!button)return;
-  type=button.dataset.type;restart();
-  if(e.detail===0)types.querySelector('[aria-pressed=true]').focus({preventScroll:true})
-};
-answerSwitch.onclick=()=>{
-  answers=!answers;answerSwitch.setAttribute('aria-checked',String(answers));expanded.clear();visible.clear();render();
-};
-$('.quick').onclick=e=>{if(e.target.closest('button'))searchFor(e.target.textContent)};
-$('#clear').onclick=()=>searchFor('',false);
-$('#slash').onclick=()=>focusInput(true);
-$('.search').addEventListener('click',e=>{if(e.target.closest('.search')&&!e.target.closest('button')&&e.target!==q)focusInput()});
-let composing=false;
-q.addEventListener('compositionstart',()=>composing=true);
-q.addEventListener('compositionend',()=>{composing=false;restart()});
-q.addEventListener('input',e=>{if(!e.isComposing&&!composing)restart()});
-$('#help').onclick=()=>guide.showModal();
-$('#close').onclick=()=>guide.close();
-guide.onclick=e=>{
-  if(e.target.dataset.search){guide.close();searchFor(e.target.dataset.search);return}
-  if(e.target===guide){const r=guide.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)guide.close()}
-};
-$('#back').onclick=()=>{window.scrollTo(0,0);focusInput(true)};
-document.addEventListener('keydown',e=>{
- if(guide.open||composing||e.isComposing||e.keyCode===229||e.metaKey||e.ctrlKey||e.altKey)return;
- if(e.key==='/'||e.key==='、'&&e.code==='Slash'){e.preventDefault();focusInput(true)}
- else if(e.key==='Escape'){e.preventDefault();searchFor('',false)}
- else if(e.target===q&&e.key==='Enter'){
-   e.preventDefault();if(matchMedia('(pointer:coarse)').matches)q.blur();else q.select();
- }else if(e.target===q&&hits.length&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
-   e.preventDefault();
-   list.querySelector('.chosen')?.classList.remove('chosen');
-   chosen=Math.min(hits.length-1,Math.max(0,chosen+(e.key==='ArrowDown'?1:-1)));
-   const row=list.children[chosen];row.classList.add('chosen');row.scrollIntoView({block:'nearest'});
+ if(!words.length)return esc(s)
+ const lines=parts(s),chars=Array.from(s),off=[],set=new Set()
+ chars.forEach((c,i)=>{for(const z of clean(c))off.push(i)})
+ for(const t of words)for(const line of [lines[0],...(t.length>1&&/[a-z]/.test(t)?[lines[1]]:[])]){
+  let p=line.indexOf(t)
+  while(p>=0){for(let i=p;i<p+t.length;i++)set.add(off[i]);p=line.indexOf(t,p+t.length)}
  }
-});
-const space=$('.search-space'),header=$('header');
-function pin(){document.body.classList.toggle('pinned',space.getBoundingClientRect().top<header.offsetHeight+9)}
-window.addEventListener('scroll',pin,{passive:true});
-window.addEventListener('resize',pin);
-const limit=1200000;
-let timer=read('timer',{left:limit,end:0});
-function drawClock(){
-  let ms=timer.end?Math.max(0,timer.end-Date.now()):timer.left;
-  if(timer.end&&ms===0){timer={left:0,end:0};save('timer',timer);toast('20 分钟已到，仍可继续查题')}
-  const seconds=Math.ceil(ms/1000),stamp=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
-  if($('#time').textContent!==stamp)$('#time').textContent=stamp;
-  const state=timer.end?'暂停':ms===limit?'开始计时':ms===0?'重新计时':'继续';
-  if($('#play').dataset.state!==state){
-    $('#play').dataset.state=state;$('#play').innerHTML=icon(timer.end?'pause':'play')+'<span>'+state+'</span>';
-    $('#play').setAttribute('aria-label',state==='开始计时'?'开始 20 分钟倒计时':state);
-    $('#play').title=state;$('#reset').hidden=ms===limit&&!timer.end;
-    $('#timer').classList.toggle('active',!!timer.end);
-  }
-  $('#timer').classList.toggle('late',seconds<=120);
+ return chars.map((c,i)=>(set.has(i)&&!set.has(i-1)?'<mark>':'')+esc(c)+(set.has(i)&&!set.has(i+1)?'</mark>':'')).join('')
 }
-$('#play').onclick=()=>{
-  if(timer.end)timer={left:Math.max(0,timer.end-Date.now()),end:0};
-  else timer.end=Date.now()+(timer.left||limit);
-  save('timer',timer);drawClock();
-};
-$('#reset').onclick=()=>{timer={left:limit,end:0};save('timer',timer);drawClock();toast('已重置为 20 分钟')};
-document.addEventListener('visibilitychange',drawClock);
+function card(e){
+ const open=expanded.has(e.id),fav=stars.has(e.id),seen=answers||shown.has(e.id)||open
+ const btn='<div class="tools"><button data-action="star" title="收藏" aria-label="'+(fav?'取消收藏':'收藏此题')+'" aria-pressed="'+fav+'">'+icon('star')+'</button><button data-action="expand" aria-label="'+(open?'收起原题':'查看原题及答案')+'" aria-expanded="'+open+'">'+icon('down')+'</button></div>'
+ let a=seen?(!e.a?'<div class="ans missing">资料未给出答案</div>':'<div class="ans '+(e.a==='错误'?'bad':'')+'"><span class="label">'+(e.g===1?'作答记录':e.g===5?'标准答案':'答案')+'</span>'+(e.b&&e.b!==e.a?'<span class="letter">'+esc(e.b)+'</span>':'')+'<b>'+highlight(e.a)+'</b></div>'):'<div class="ans"><button data-action="show">查看答案</button></div>'
+ if(seen&&e.t)a+='<div class="note">'+esc(e.t)+'</div>'
+ if(open){
+  let op=Object.entries(e.o||{}).map(([k,v])=>'<p class="'+(e.b?.includes(k)?'correct':'')+'">'+k+'. '+highlight(v)+'</p>').join('')
+  const src=e.s?labels[e.s[0]]+' · 整理行 '+e.s[1]:'羽毛球题库 · Word 与 Excel 汇编'
+  a+='<div class="origin"><small>'+esc(src)+(e.g===1?' · 原答卷未列标准答案':'')+'</small>'+(e.x?'<p>'+highlight(e.x)+'</p>':op||'<p>'+highlight(e.q)+'</p>')+'</div>'
+ }else if(words.length&&seen){
+  const extra=words.filter(t=>!fields(e).slice(0,e.a?2:1).some(f=>score(f,t,false)))
+  if(extra.length){const item=fields(e).find(f=>f[3]>=67&&extra.some(t=>score(f,t,false)));if(item)a+='<div class="peek">相关原文　'+highlight(item[4])+'</div>'}
+ }
+ return '<article data-id="'+e.id+'"><div class="ques" data-action="expand"><span class="tag '+e.k+'">'+e.k+'题</span><h2>'+highlight(e.q)+'</h2></div>'+btn+a+'</article>'
+}
+function fits(e,t){return t==='全部'||e.k===t||(t==='收藏'&&stars.has(e.id))}
+function tabs(){
+ by('tabs').innerHTML=kinds.map(t=>'<button data-kind="'+t+'" aria-pressed="'+(t===type)+'">'+(t==='收藏'?icon('star'):'')+t+'<small>'+all.filter(e=>fits(e,t)).length+'</small></button>').join('')
+ by('tabs').classList.toggle('long',kinds.length>5)
+}
+function addCards(){
+ const n=list.querySelectorAll('article').length
+ list.insertAdjacentHTML('beforeend',hits.slice(n,limit).map(card).join(''))
+ by('tail').innerHTML=hits.length>limit?'<button id="more">继续加载 · 还有 '+(hits.length-limit)+' 道</button>':''
+}
+function more(){if(hits.length>limit){limit+=40;addCards()}}
+by('tail').onclick=e=>{if(e.target.id==='more')more()}
+function render(reset=true){
+ chosen=-1;limit=40;words=terms(q.value);all=find(false);let approx=false
+ if(!all.length&&words.length){all=find(true);approx=!!all.length}
+ hits=all.filter(e=>fits(e,type))
+ if(type==='收藏'&&!words.length){const order=[...stars].reverse();hits.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))}
+ by('quick').hidden=!!q.value||type==='收藏';by('slash').hidden=!!q.value;by('clear').hidden=!q.value
+ tabs()
+ by('status').innerHTML=(words.length?(approx?'相似结果，请核对题干 · ':'找到 ')+hits.length+' 道题':type==='收藏'?'已收藏 '+hits.length+' 道题':'')+(type!=='全部'&&words.length?'<button data-all>查看全部题型</button>':'')
+ list.innerHTML='';addCards()
+ if(!hits.length){
+  const empty=type==='收藏'&&!stars.size,other=type!=='全部'&&all.length
+  list.innerHTML='<div class="empty"><h3>'+(empty?'还没有收藏的题目':'没有找到匹配的题目')+'</h3><p>'+(empty?'点击题目右侧的星标即可收藏。':other?'其他题型中有符合条件的结果。':'试试更短的关键词，或用空格分隔两个词。')+'</p><button data-action="'+(other||empty?'all':'reset')+'">'+(other||empty?'查看全部题型':'清空搜索')+'</button></div>'
+ }
+ if(reset)window.scrollTo(0,0)
+}
+function restart(){expanded.clear();shown.clear();render()}
+function focusInput(select=true){const el=sub?q:filter;el.focus({preventScroll:true});if(select)el.select()}
+function search(v,now=false){
+ saveHistory();q.value=v;type='全部';restart();queueHistory(now)
+ if(fine.matches||!v)focusInput()
+}
+function toggle(set,key){if(!set.delete(key))set.add(key)}
+list.onclick=e=>{
+ const b=e.target.closest('[data-action]');if(!b)return
+ const action=b.dataset.action
+ if(action==='all'){type='全部';restart();return}
+ if(action==='reset'){search('');return}
+ if(action==='expand'&&b.classList.contains('ques')&&window.getSelection()?.toString())return
+ const node=b.closest('article'),id=+node.dataset.id
+ saveHistory()
+ if(action==='star'){
+  toggle(stars,id);write(storeKey(sub,'stars'),[...stars]);tabs()
+  if(type==='收藏'){render(false);return}
+ }
+ if(action==='show')shown.add(id)
+ if(action==='expand')toggle(expanded,id)
+ node.outerHTML=card(hits.find(v=>v.id===id))
+}
+by('tabs').onclick=e=>{const b=e.target.closest('[data-kind]');if(b){type=b.dataset.kind;restart()}}
+by('status').onclick=e=>{if(e.target.closest('button')){type='全部';restart()}}
+by('switch').onclick=()=>{answers=!answers;by('switch').setAttribute('aria-checked',answers);expanded.clear();shown.clear();render(false)}
+by('quick').onclick=e=>{const b=e.target.closest('button');if(b)search(b.textContent,true)}
+by('clear').onclick=()=>search('')
+by('slash').onclick=()=>focusInput()
+by('up').onclick=()=>{window.scrollTo(0,0);focusInput()}
+q.oncompositionstart=()=>{typing=true;clearTimeout(historyToken)}
+q.oncompositionend=()=>{typing=false;restart();queueHistory()}
+q.oninput=e=>{if(!typing&&!e.isComposing){restart();queueHistory()}}
+q.onblur=saveHistory
+window.addEventListener('pagehide',saveHistory)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveHistory();clock()})
+window.addEventListener('scroll',()=>{
+ by('up').hidden=!sub||window.scrollY<450
+ if(sub&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-220)more()
+},{passive:true})
+document.addEventListener('keydown',e=>{
+ if(typing||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||dialog.open)return
+ if(e.key==='/'||e.key==='、'&&e.code==='Slash'){e.preventDefault();focusInput()}
+ if(e.key==='Escape'){e.preventDefault();if(sub)search('');else{filter.value='';tileGrid()}}
+ if(e.key==='Enter'&&e.target===filter&&$('#grid a')){e.preventDefault();$('#grid a').click()}
+ if(e.target!==q||!sub)return
+ if(e.key==='Enter'){e.preventDefault();saveHistory();fine.matches?q.select():q.blur()}
+ if(hits.length&&['ArrowDown','ArrowUp'].includes(e.key)){
+  e.preventDefault();list.querySelector('.chosen')?.classList.remove('chosen');chosen=Math.max(0,Math.min(hits.length-1,chosen+(e.key==='ArrowDown'?1:-1)))
+  if(chosen>=limit)more()
+  let row=list.children[chosen];row.classList.add('chosen');row.scrollIntoView({block:'nearest'})
+ }
+})
+const duration=1200000, timerKey='bq1:timer'
+let timer=read(timerKey,{left:duration,end:0})
+function clock(){
+ let ms=timer.end?Math.max(0,timer.end-Date.now()):timer.left
+ if(timer.end&&!ms){timer={left:0,end:0};write(timerKey,timer);toast('20 分钟已到')}
+ const t=Math.ceil(ms/1000)
+ by('clock').hidden=!sub&&ms===duration
+ by('time').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+ by('time').classList.toggle('late',t<=120)
+ const state=timer.end?'暂停':ms===duration?'开始计时':ms?'继续':'重新计时'
+ if(state!==by('play').title){
+  by('play').innerHTML=icon(timer.end?'pause':'play')+'<span>'+state+'</span>';by('play').title=state;by('play').setAttribute('aria-label',state)
+ }
+ by('reset').hidden=ms===duration&&!timer.end
+}
+by('play').onclick=()=>{timer=timer.end?{left:Math.max(0,timer.end-Date.now()),end:0}:{left:timer.left||duration,end:Date.now()+(timer.left||duration)};write(timerKey,timer);clock()}
+by('reset').onclick=()=>{timer={left:duration,end:0};write(timerKey,timer);clock()}
+setInterval(()=>{if(timer.end)clock()},500)
+function route(){
+ saveHistory();if(dialog.open)dialog.close()
+ const s=location.hash.slice(1)
+ sub=solo?'badminton':ids.includes(s)?s:''
+ by('home').hidden=!!sub;by('subject').hidden=!sub;by('up').hidden=true
+ document.body.classList.toggle('inside',!!sub)
+ if(solo)document.querySelectorAll('a[href="#home"]').forEach(a=>a.href='./sports/')
+ window.scrollTo(0,0);clock()
+ if(!sub){document.title='体育题库速查';filter.value='';cat=0;tileGrid();return}
+ const [name,,suggestions,color]=config[sub]
+ document.title=name+'题库 · 体育速查';by('crumb').textContent=name
+ by('heading').innerHTML='<span class="emblem" style="--color:'+color+'">'+art[sub]+'</span><h1>'+name+'</h1><small>'+db[sub].length+' 道题</small>'
+ type='全部';q.value='';stars=new Set(read(storeKey(sub,'stars'),[]))
+ kinds=['全部',...['判断','单选','多选','填空','问答'].filter(t=>db[sub].some(e=>e.k===t)),'收藏']
+ by('quick').innerHTML='<span>快速查找</span>'+suggestions.split(' ').map(s=>'<button>'+esc(s)+'</button>').join('')
+ restart();if(fine.matches)focusInput()
+}
+window.addEventListener('hashchange',route)
 window.addEventListener('storage',e=>{
-  if(e.key==='bq1:stars'){stars=new Set(read('stars',[]));render()}
-  if(e.key==='bq1:timer'){timer=read('timer',{left:limit,end:0});drawClock()}
-});
-drawClock();setInterval(()=>{if(timer.end)drawClock()},250);render();pin();
-if(matchMedia('(pointer:fine)').matches)focusInput();
+ if(e.key===timerKey){timer=read(timerKey,{left:duration,end:0});clock()}
+ if(sub&&e.key===storeKey(sub,'stars')){stars=new Set(read(e.key,[]));render(false)}
+ if(dialog.open&&currentModal==='history'&&e.key?.endsWith(':history'))historyView()
+})
+route()
 
-</script>
-</body>
-</html>
+
+</script></body></html>

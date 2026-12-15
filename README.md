@@ -1,45 +1,38 @@
-# 羽球速查
+# 体育题库速查
 
-解压后双击根目录的 index.html 即可使用。用 VS Code 或其他文本编辑器打开它，即可查看完整网页源码。页面自带 90 道题、插画和拼音索引，断网也能检索。收藏和计时保存在当前浏览器中。
+[打开全部科目](https://x-213.github.io/yuqiu/sports/)　·　[羽毛球原入口](https://x-213.github.io/yuqiu/)
 
-## 修改与运行
+选择科目之后再搜索。支持题干、答案、选项、拼音和空格分词。点题干看选项和资料出处，点星标收藏。按 / 聚焦搜索，Esc 清空，方向键切换题目，回车选中搜索词。倒计时为 20 分钟，可以暂停和重置。
 
-1. 在 src 里改文件。样式在 ui.css，页面结构在 page.html，搜索、交互和计时在 search.js。logo.svg 是图标，art.py 生成页首插画。
-2. 在解压后的根目录运行下面的命令，使用 Python 3.9 或更新版本即可，无需安装第三方包。
+| 科目入口 | 题数 |
+| --- | ---: |
+| [体育基础理论](https://x-213.github.io/yuqiu/sports/#theory) | 370 |
+| [基本运动技能与体质健康](https://x-213.github.io/yuqiu/sports/#skills) | 146 |
+| [羽毛球](https://x-213.github.io/yuqiu/sports/#badminton) | 90 |
+| [篮球](https://x-213.github.io/yuqiu/sports/#basketball) | 85 |
+| [足球](https://x-213.github.io/yuqiu/sports/#football) | 89 |
+| [排球](https://x-213.github.io/yuqiu/sports/#volleyball) | 83 |
+| [乒乓球](https://x-213.github.io/yuqiu/sports/#pingpong) | 85 |
+| [网球](https://x-213.github.io/yuqiu/sports/#tennis) | 86 |
+| [橄榄球](https://x-213.github.io/yuqiu/sports/#rugby) | 173 |
+| [游泳](https://x-213.github.io/yuqiu/sports/#swimming) | 90 |
+| [武术](https://x-213.github.io/yuqiu/sports/#wushu) | 97 |
+| [跆拳道](https://x-213.github.io/yuqiu/sports/#taekwondo) | 78 |
+| [中国式摔跤](https://x-213.github.io/yuqiu/sports/#wrestling) | 82 |
+| [健美操](https://x-213.github.io/yuqiu/sports/#aerobics) | 88 |
 
-~~~sh
-python build.py
-~~~
+## 记录和资料
 
-3. 重新打开或刷新 index.html。构建会覆盖根目录的 index.html，长期修改请保存在 src。页面可以单独复制到其他电脑或静态网站根目录。无需上传 src 和 tools。
+每科保留最近 30 条不同的查询词。首页可查看全部科目的记录，科目内只显示本科记录。历史、倒计时和收藏使用浏览器本地存储。换设备、浏览器或打开离线文件时，记录相互独立。清除站点数据会删除记录。网站不上传搜索词。
 
-## 修改题库
+题目来自各科复习材料。原题有重复、识别误差、缺项或不同版本。整理时优先采用资料所列标准答案，另标出仅有作答记录、缺答案和版本差异的条目。选项在不同版本中可能换序，请对照文字。题目用于课程复习，未逐题独立核验。
 
-编辑 src/bank.json。id 是用于收藏的唯一整数，同一道题应保留原编号。kind 使用“判断”“单选”或“多选”。q 和 a 分别存放题干和答案。下面是一条示例记录。
+## 修改和离线使用
 
-~~~json
-{
-  "id": 42,
-  "kind": "单选",
-  "q": "羽毛球球网中央高度是（　）。",
-  "a": "1.524米",
-  "tags": "网高 球网高度",
-  "x": [[42, "羽毛球球网中央高度是--", "1.524米"]],
-  "w": [43, "羽毛球球网中央高度是（1.524米）"]
-}
-~~~
+下载仓库后，双击 sports/index.html 即可离线使用全部题库。页面内嵌全部内容，单独保存该文件也能运行。根目录的 index.html 继续提供羽毛球入口。
 
-tags 是用空格分开的别名。x 记录 Excel 行号、原题及答案，w 记录 Word 段落号与原文。没有对应资料时可将 x 写成空数组并省略 w。letter 记录原选项字母，note 存放核对说明。新增汉字需要拼音检索时，在 src/pinyin.json 里补充小写无声调拼音。来源差异提示按题目编号处理，替换整套题库时还应检查 search.js 中的特殊提示和 page.html 中的使用说明。
+在根目录运行 python build.py 即可用 Python 3.9 或更新版本重新生成两个网页。更新源文件后需一并提交生成的网页。GitHub Pages 使用 main 分支的根目录发布。
 
-## 可选操作，复现两份原资料的合并过程
-
-日常使用和重新构建网站都可跳过这一步。原始两份 Office 文件未附在压缩包里。如需重新提取，将原文件放在同一目录，把下面的路径替换为实际目录。
-
-~~~sh
-python -m pip install python-docx openpyxl
-python tools/extract.py "原始资料所在目录"
-python tools/bank.py
-python tools/pinyin.py
-~~~
-
-这三个脚本依次生成 tools/data.json、tools/bank.json、tools/pinyin.json。核对无误后可将后两个文件复制到 src，再运行 python build.py。脚本按原表行号和文档段落号匹配，同题合并规则仅适用于这一版资料。更换资料时需要调整 tools/bank.py。
+- sports/src/result.json 存放其余十三科。每条记录的 id 是收藏标识，k 是题型，q 是题干，o 是选项，a 是答案正文，b 是选项字母，t 是提示。g 的 0 表示缺少答案，1 表示作答记录，2 和 3 表示其他资料标注，5 表示原文标为标准答案。s 是资料编号及整理时的行或段落序号。它和原文档的页码无关。
+- sports/src/build.py 配置科目名、检索词、来源标签和入口。sports/src/py.json 提供拼音，layout.html、ui.css、app.js 和 art.py 负责页面、样式、交互和插画。
+- 羽毛球仍读取 src/bank.json 和 src/pinyin.json，保留原题编号及既有收藏的存储键。原版页面模板和羽毛球资料处理工具仍保留在 src 和 tools 目录。

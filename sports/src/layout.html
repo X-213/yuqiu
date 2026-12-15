@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#152958"><meta name="description" content="体育题库速查，按科目独立检索题干、答案、选项和拼音。历史和收藏只保存在当前浏览器。">
+<title>体育题库速查</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath fill='%23ff6536' d='M2 37L20 6H30L12 37ZM18 37L32 13L37 22L28 37ZM33 37L40 26L46 37Z'/%3E%3C/svg%3E">
+<style>%%css%%</style></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home">%%mark%%体育速查</a>
+<div class="spacer"></div><div id="clock" hidden><span id="time" role="timer">20:00</span><button id="play" aria-label="开始计时"></button><button id="reset" aria-label="重置计时" hidden data-icon="reset"></button></div>
+<button class="quiet" id="recent" aria-label="查询历史"><span data-icon="history"></span><span>查询历史</span></button>
+<button class="quiet" id="help" aria-label="使用说明"><span data-icon="help"></span><span>使用说明</span></button>
+</div></header>
+<main id="home" class="wrap">
+<section class="hero"><div><h1>体育题库速查</h1><p><b>%%subjects%%</b> 门科目 <i></i> <b>%%total%%</b> 道题</p></div>%%hero%%</section>
+<div class="subnav"><h2>选择科目</h2><nav id="categories" aria-label="科目分类"></nav>
+<label class="subsearch"><span data-icon="search"></span><input type="search" placeholder="搜索科目" aria-label="搜索科目" autocomplete="off" id="filter"><kbd>/</kbd></label></div>
+<div id="grid"></div>
+<p class="foot">查询历史与收藏仅保存在当前浏览器</p>
+</main>
+<main id="subject" class="inner" hidden>
+<div class="return"><a href="#home" class="backhome"><span data-icon="left"></span>全部科目</a><span>/</span><span id="crumb"></span></div>
+<section id="heading"></section>
+<section id="sticky">
+<div class="query"><span data-icon="search"></span><input id="q" type="text" placeholder="搜题干、答案、选项或拼音首字母" aria-label="搜索题干、答案或拼音首字母" autocomplete="off" spellcheck="false" maxlength="600" enterkeyhint="search">
+<kbd id="slash">/</kbd><button id="clear" title="清空搜索 (Esc)" hidden aria-label="清空搜索" data-icon="x"></button></div>
+<div id="bar2"><nav id="tabs" aria-label="筛选题型"></nav><button id="switch" role="switch" aria-checked="true"><i></i>显示答案</button></div></section>
+<div id="quick"></div><div id="status" role="status"></div>
+<div id="list"></div>
+<div id="tail"></div><button class="top" data-icon="up" id="up" hidden aria-label="回到搜索框"></button>
+</main>
+<dialog id="dialog"><div class="modalHead"><h2></h2><button data-icon="x" aria-label="关闭" id="close"></button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 以使用本地搜索。</noscript>
+<script>
+'use strict';
+const config=%%catalog%%, db=%%db%%, syllables=%%pinyin%%, art=%%art%%, labels=%%files%%;
+const solo=%%solo%%;
+%%js%%
+</script></body></html>
