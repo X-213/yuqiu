@@ -6,13 +6,13 @@
 
 | 科目入口 | 题数 |
 | --- | ---: |
-| [体育基础理论](https://x-213.github.io/yuqiu/sports/#theory) | 370 |
+| [体育基础理论](https://x-213.github.io/yuqiu/sports/#theory) | 374 |
 | [基本运动技能与体质健康](https://x-213.github.io/yuqiu/sports/#skills) | 146 |
 | [羽毛球](https://x-213.github.io/yuqiu/sports/#badminton) | 90 |
 | [篮球](https://x-213.github.io/yuqiu/sports/#basketball) | 85 |
 | [足球](https://x-213.github.io/yuqiu/sports/#football) | 89 |
-| [排球](https://x-213.github.io/yuqiu/sports/#volleyball) | 83 |
-| [乒乓球](https://x-213.github.io/yuqiu/sports/#pingpong) | 85 |
+| [排球](https://x-213.github.io/yuqiu/sports/#volleyball) | 86 |
+| [乒乓球](https://x-213.github.io/yuqiu/sports/#pingpong) | 91 |
 | [网球](https://x-213.github.io/yuqiu/sports/#tennis) | 86 |
 | [橄榄球](https://x-213.github.io/yuqiu/sports/#rugby) | 173 |
 | [游泳](https://x-213.github.io/yuqiu/sports/#swimming) | 90 |
